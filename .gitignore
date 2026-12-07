@@ -12,3 +12,6 @@ Thumbs.db
 # IDE files
 .vscode/
 .idea/
+
+# Local database configuration
+/config/database.php
