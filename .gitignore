@@ -1,0 +1,17 @@
+# Environment variables
+.env
+
+# Dependencies
+vendor/
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Local database configuration
+/config/database.php
