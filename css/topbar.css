@@ -1,4 +1,6 @@
-/* Shared MPMMS topbar — based on Medicine Inventory */
+/* ==============================
+   TOPBAR LAYOUT
+================================ */
 
 .topbar {
     --topbar-bg-surface: #ffffff;
@@ -7,24 +9,12 @@
     --topbar-bg-input: #eef2f6;
     --topbar-text-secondary: #64748b;
     --topbar-primary-green: #10b981;
+
     font-family: 'Plus Jakarta Sans', sans-serif;
-    box-sizing: border-box;
     line-height: 1.45;
-    margin-top: 0;
-    margin-right: 0;
-    margin-bottom: 0;
-}
-
-body.dark-mode .topbar {
-    --topbar-bg-surface: #1e293b;
-    --topbar-border-color: #334155;
-    --topbar-bg-input: #273549;
-    --topbar-text-secondary: #cbd5e1;
-    border-color: var(--topbar-border-color);
-}
-
-.topbar {
-    margin-left: 24px;
+    margin: 0 0 0 24px;
+    min-height: 68px;
+    flex-shrink: 0;
     background-color: var(--topbar-bg-surface);
     border: 2px solid #ffffff;
     border-top: none;
@@ -34,8 +24,19 @@ body.dark-mode .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 0 0 1px var(--topbar-border-color), var(--topbar-shadow-sm);
+    box-shadow: 0 0 0 1px var(--topbar-border-color),
+        var(--topbar-shadow-sm);
 }
+
+.topbar,
+.topbar * {
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   DATE AND TIME
+================================ */
 
 .topbar .date-pill {
     display: inline-flex;
@@ -49,6 +50,7 @@ body.dark-mode .topbar {
     font-weight: 600;
     color: var(--topbar-text-secondary);
     box-shadow: var(--topbar-shadow-sm);
+    white-space: nowrap;
 }
 
 .topbar .date-pill i,
@@ -58,6 +60,11 @@ body.dark-mode .topbar {
     color: var(--topbar-primary-green);
     flex-shrink: 0;
 }
+
+
+/* ==============================
+   USER PROFILE
+================================ */
 
 .topbar .user-profile {
     display: flex;
@@ -90,16 +97,9 @@ body.dark-mode .topbar {
     height: 38px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #99e2c8;
-    box-shadow: var(--topbar-shadow-sm);
-}
-
-.topbar .avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
     background: #ecfdf5;
     border: 2px solid #99e2c8;
+    box-shadow: var(--topbar-shadow-sm);
     color: #047857;
     font-size: 13px;
     font-weight: 700;
@@ -107,6 +107,20 @@ body.dark-mode .topbar {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+}
+
+
+/* ==============================
+   DARK MODE
+================================ */
+
+body.dark-mode .topbar {
+    --topbar-bg-surface: #1e293b;
+    --topbar-border-color: #334155;
+    --topbar-bg-input: #273549;
+    --topbar-text-secondary: #cbd5e1;
+
+    border-color: var(--topbar-border-color);
 }
 
 body.dark-mode .topbar .avatar {
@@ -127,9 +141,10 @@ body.dark-mode .topbar .user-profile {
     border-left-color: #475569;
 }
 
-.topbar .date-pill {
-    white-space: nowrap;
-}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
 
 @media (max-width: 768px) {
     .topbar {
