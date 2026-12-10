@@ -146,13 +146,16 @@ body {
     color: #1e293b;
     font-size: 13.5px;
     font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 3px;
 }
 
 .dashboard-card td small {
     display: block;
-    color: #94a3b8;
-    font-size: 11px;
-    font-weight: 400;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.5;
 }
 
 .dashboard-card tbody tr {
@@ -192,14 +195,21 @@ body {
 
 .restock-button {
     display: inline-block;
-    background-color: #dcfce7;
-    color: #15803d;
+    background: #10b981;
+    color: #ffffff;
     padding: 7px 14px;
     border-radius: 6px;
     font-size: 11px;
     font-weight: 600;
     text-align: center;
     white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.restock-button:hover {
+    background: #059669;
+    color: #ffffff;
 }
 
 .expiry-text {
@@ -227,8 +237,7 @@ body.dark-mode .dashboard-card td strong {
     color: #f8fafc;
 }
 
-body.dark-mode .dashboard-card p,
-body.dark-mode .dashboard-card td {
+body.dark-mode .dashboard-card p {
     color: #cbd5e1;
 }
 
@@ -242,6 +251,7 @@ body.dark-mode .dashboard-card th {
 }
 
 body.dark-mode .dashboard-card td {
+    color: #cbd5e1;
     border-color: #334155;
 }
 
@@ -393,27 +403,6 @@ body.dark-mode .stock-progress-fill {
     background: #ef4444;
 }
 
-/* Medicine Name & Details */
-
-.dashboard-card td strong {
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1.5;
-    margin-bottom: 3px;
-}
-
-.dashboard-card td small {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: #64748b;
-    line-height: 1.5;
-}
-
-body.dark-mode .dashboard-card td small {
-    color: #94a3b8;
-}
-
 /* ==============================
    BATCH NUMBER BADGE
 ================================ */
@@ -447,24 +436,6 @@ body.dark-mode .welcome-banner span {
     color: #065f46;
 }
 
-.dashboard-card .batch-alert-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #fee2e2;
-    color: #991b1b;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-body.dark-mode .dashboard-card .batch-alert-count {
-    background-color: #450a0a;
-    color: #fca5a5;
-}
-
 .dashboard-card .card-heading {
     display: flex;
     justify-content: space-between;
@@ -493,4 +464,60 @@ body.dark-mode .dashboard-card .batch-alert-count {
 body.dark-mode .dashboard-card .batch-alert-count {
     background-color: #1e3a5f;
     color: #93c5fd;
+}
+
+/* ==============================
+   DASHBOARD CARD HEADING ICONS
+================================ */
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+}
+
+/* Critical Low-Stock Icon */
+
+.stock-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Near-Expiry Icon */
+
+.expiry-icon {
+    background: #e0e7ff;
+    color: #b45309;
+}
+
+.card-title h2 {
+    margin: 0;
+}
+
+/* DARK MODE */
+
+body.dark-mode .stock-icon {
+    background: #450a0a;
+    color: #f87171;
+}
+
+body.dark-mode .expiry-icon {
+    background: #312e81;
+    color: #fbbf24;
 }

@@ -70,14 +70,13 @@
                     <div class="card-heading">
                         <div class="card-title">
                             <div class="card-icon stock-icon">
-                                <i data-lucide="package"></i>
+                                <i data-lucide="archive"></i>
                             </div>
 
                             <h2>Critical Low-Stock Medicines</h2>
                         </div>
                     </div>
 
-                    <!-- Table will be added in next step -->
 
                     <div class="table-container">
 
@@ -111,7 +110,7 @@
                                         </div>
                                     </td>
                                     <td><span class="status low">Low Stock</span></td>
-                                    <td><span class="restock-button">Restock</span></td>
+                                    <td><a href="medicine-inventory.php" class="restock-button">Restock</a></td>
                                 </tr>
 
                                 <tr>
@@ -132,7 +131,7 @@
                                         </div>
                                     </td>
                                     <td><span class="status critical">Critically Low</span></td>
-                                    <td><span class="restock-button">Restock</span></td>
+                                    <td><a href="medicine-inventory.php" class="restock-button">Restock</a></td>
                                 </tr>
 
                                 <tr>
@@ -153,7 +152,9 @@
                                         </div>
                                     </td>
                                     <td><span class="status critical">Critically Low</span></td>
-                                    <td><span class="restock-button">Restock</span></td>
+                                    <td><a href="medicine-inventory.php" class="restock-button">
+                                            Restock
+                                        </a></td>
                                 </tr>
 
                                 <tr>
@@ -181,7 +182,7 @@
                                     </td>
 
                                     <td>
-                                        <span class="restock-button">Restock</span>
+                                        <a href="medicine-inventory.php" class="restock-button">Restock</a>
                                     </td>
                                 </tr>
 
@@ -230,8 +231,8 @@
                                         <small>Norvasc • Tablet</small>
                                     </td>
                                     <td><span class="batch-badge">AML001</span></td>
-                                    <td>29 Dec 2026</td>
-                                    <td><span class="expiry-text">22 Days</span></td>
+                                    <td>29/12/2026</td>
+                                    <td><span class="expiry-text" data-expiry="2026-12-29">--</span></td>
                                 </tr>
 
                                 <tr>
@@ -240,8 +241,8 @@
                                         <small>Redoxon • Tablet</small>
                                     </td>
                                     <td><span class="batch-badge">VTC001</span></td>
-                                    <td>03 Jan 2027</td>
-                                    <td><span class="expiry-text">27 Days</span></td>
+                                    <td>03/01/2027</td>
+                                    <td><span class="expiry-text" data-expiry="2027-01-03">--</span></td>
                                 </tr>
 
                                 <tr>
@@ -250,8 +251,8 @@
                                         <small>Clarityn • Tablet</small>
                                     </td>
                                     <td><span class="batch-badge">LOR001</span></td>
-                                    <td>06 Jan 2027</td>
-                                    <td><span class="expiry-text">30 Days</span></td>
+                                    <td>06/01/2027</td>
+                                    <td><span class="expiry-text" data-expiry="2027-01-06">--</span></td>
                                 </tr>
 
                                 <tr>
@@ -260,14 +261,17 @@
                                         <small>Prospan • Syrup</small>
                                     </td>
                                     <td><span class="batch-badge">COU001</span></td>
-                                    <td>08 Jan 2027</td>
-                                    <td><span class="expiry-text">32 Days</span></td>
+                                    <td>08/01/2027</td>
+                                    <td><span class="expiry-text" data-expiry="2027-01-08">--</span></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
                 </section>
+
+            </div>
+        </section>
 
     </main>
 
