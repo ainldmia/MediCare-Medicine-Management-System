@@ -1,0 +1,523 @@
+/* ==============================
+   GENERAL SETTINGS
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background: #f4f7fa;
+    color: #1e293b;
+    font-size: 14px;
+    line-height: 1.45;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+/* ==============================
+   MAIN CONTENT
+================================ */
+
+.main-content {
+    margin-left: 280px;
+    min-height: 100vh;
+    min-width: 0;
+}
+
+/* Sidebar: sidebar.css */
+/* Topbar: topbar.css */
+
+/* ==============================
+   DASHBOARD CONTENT
+================================ */
+
+.dashboard-content {
+    padding: 24px;
+}
+
+/* ==============================
+   WELCOME BANNER
+================================ */
+
+.welcome-banner {
+    background: #35bd95;
+    border-radius: 12px;
+    padding: 27px 30px;
+    margin-bottom: 28px;
+}
+
+.welcome-banner span {
+    display: inline-block;
+    background: #a7f3d0;
+    color: #065f46;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.welcome-banner h1 {
+    color: #0f172a;
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 12px;
+    line-height: 1.4;
+}
+
+/* ==============================
+   DASHBOARD TABLE CARDS
+================================ */
+
+.dashboard-tables {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    min-width: 0;
+    min-height: 250px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.dashboard-card h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.dashboard-card p {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+/* ==============================
+   TABLE CONTAINER
+================================ */
+
+.dashboard-card .table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 22px;
+}
+
+.dashboard-card table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.dashboard-card thead {
+    background: #eef4fc;
+}
+
+.dashboard-card th {
+    padding: 14px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #475569;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-card td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #64748b;
+    vertical-align: middle;
+}
+
+.dashboard-card td strong {
+    display: block;
+    color: #1e293b;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 3px;
+}
+
+.dashboard-card td small {
+    display: block;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.dashboard-card tbody tr {
+    transition: background-color 0.15s;
+}
+
+.dashboard-card tbody tr:hover {
+    background: rgba(241, 245, 249, 0.55);
+}
+
+/* ==============================
+   STATUS BADGES
+================================ */
+
+.dashboard-card .status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-card .status.critical {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.dashboard-card .status.low {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+/* ==============================
+   RESTOCK & EXPIRY
+================================ */
+
+.restock-button {
+    display: inline-block;
+    background: #10b981;
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.restock-button:hover {
+    background: #059669;
+    color: #ffffff;
+}
+
+.expiry-text {
+    color: #800000;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* ==============================
+   DARK MODE
+================================ */
+
+body.dark-mode {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-mode .dashboard-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .dashboard-card h2,
+body.dark-mode .dashboard-card td strong {
+    color: #f8fafc;
+}
+
+body.dark-mode .dashboard-card p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .dashboard-card thead {
+    background: #273549;
+}
+
+body.dark-mode .dashboard-card th {
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+body.dark-mode .dashboard-card td {
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+body.dark-mode .dashboard-card td small {
+    color: #94a3b8;
+}
+
+body.dark-mode .dashboard-card tbody tr:hover {
+    background: rgba(51, 65, 85, 0.45);
+}
+
+/* DARK MODE STATUS BADGES */
+
+body.dark-mode .dashboard-card .status.critical {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+body.dark-mode .dashboard-card .status.low {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+/* DARK MODE RESTOCK & EXPIRY */
+
+body.dark-mode .restock-button {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+body.dark-mode .expiry-text {
+    color: #fca5a5;
+}
+
+/* ==============================
+   RESPONSIVE - TABLET
+================================ */
+
+@media (max-width: 1000px) {
+
+    .dashboard-tables {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ==============================
+   RESPONSIVE - MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        margin-left: 75px;
+    }
+
+    .dashboard-content {
+        padding: 20px 12px;
+    }
+
+    .welcome-banner {
+        padding: 22px 20px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 18px;
+    }
+
+    .dashboard-card {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-content {
+        padding: 15px 12px;
+    }
+
+    .welcome-banner {
+        padding: 18px 15px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 16px;
+    }
+
+    .dashboard-card {
+        padding: 12px;
+    }
+
+}
+
+/* ==============================
+   STOCK / BUFFER
+================================ */
+
+.stock-buffer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 85px;
+}
+
+.stock-quantity {
+    font-size: 13px;
+    font-weight: 700;
+    color: #b91c1c;
+    white-space: nowrap;
+}
+
+.stock-minimum {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.stock-progress {
+    width: 75px;
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.stock-progress-fill {
+    height: 100%;
+    background: #b91c1c;
+    border-radius: 2px;
+}
+
+/* DARK MODE */
+
+body.dark-mode .stock-quantity {
+    color: #f87171;
+}
+
+body.dark-mode .stock-minimum {
+    color: #cbd5e1;
+}
+
+body.dark-mode .stock-progress {
+    background: #334155;
+}
+
+body.dark-mode .stock-progress-fill {
+    background: #ef4444;
+}
+
+/* ==============================
+   BATCH NUMBER BADGE
+================================ */
+
+.batch-badge {
+    display: inline-block;
+    background: #e5edfc;
+    color: #1e293b;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+body.dark-mode .batch-badge {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-mode .welcome-banner {
+    background: #065f46;
+}
+
+body.dark-mode .welcome-banner h1 {
+    color: #f8fafc;
+}
+
+body.dark-mode .welcome-banner span {
+    background: #a7f3d0;
+    color: #065f46;
+}
+
+.dashboard-card .card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+}
+
+.dashboard-card .batch-alert-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* Dark Mode */
+
+body.dark-mode .dashboard-card .batch-alert-count {
+    background-color: #1e3a5f;
+    color: #93c5fd;
+}
+
+/* ==============================
+   DASHBOARD CARD HEADING ICONS
+================================ */
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+}
+
+/* Critical Low-Stock Icon */
+
+.stock-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Near-Expiry Icon */
+
+.expiry-icon {
+    background: #e0e7ff;
+    color: #b45309;
+}
+
+.card-title h2 {
+    margin: 0;
+}
+
+/* DARK MODE */
+
+body.dark-mode .stock-icon {
+    background: #450a0a;
+    color: #f87171;
+}
+
+body.dark-mode .expiry-icon {
+    background: #312e81;
+    color: #fbbf24;
+}
