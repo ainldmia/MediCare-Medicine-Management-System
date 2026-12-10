@@ -1,8 +1,11 @@
-/* Staff Management — shared Medicine Inventory typography */
 body {
+    margin: 0;
+    padding: 0;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
     line-height: 1.45;
+    background-color: #f4f7fa;
+    color: #1e293b;
 }
 
 body *,
@@ -228,7 +231,8 @@ textarea {
 .role-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 7px;
     padding: 7px 10px;
     border-radius: 25px;
     font-size: 11px;
@@ -272,6 +276,7 @@ textarea {
 .staff-actions {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
 }
 
@@ -369,10 +374,6 @@ body.dark-mode .action-btn {
     color: #cbd5e1;
 }
 
-body.dark-mode .pagination button {
-    background-color: #475569;
-    color: #ffffff;
-}
 
 body.dark-mode .pagination span,
 body.dark-mode .staff-id {
@@ -2177,11 +2178,6 @@ body.dark-mode .delete-confirm-btn {
    STAFF PAGE BACKGROUND
 ================================= */
 
-body {
-    background-color: #f4f7fa;
-    color: #1e293b;
-}
-
 .main-content {
     background-color: #f4f7fa;
     min-height: 100vh;
@@ -2203,4 +2199,103 @@ body.dark-mode .main-content {
 body.dark-mode .staff-page-heading h1,
 body.dark-mode .staff-page-heading h2 {
     color: #f8fafc;
+}
+
+/* STAFF ID FONT COLOURS */
+
+.staff-id.admin {
+    color: #047857;
+}
+
+.staff-id.staff {
+    color: #475569;
+}
+
+.staff-id.inactive {
+    color: #9ca3af;
+}
+
+/* DARK MODE */
+
+body.dark-mode .staff-id.admin {
+    color: #6ee7b7;
+}
+
+body.dark-mode .staff-id.staff {
+    color: #cbd5e1;
+}
+
+body.dark-mode .staff-id.inactive {
+    color: #64748b;
+}
+
+/* ROLE AUTHORIZATION ICON */
+
+.role-badge svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke-width: 2;
+}
+
+.role-badge.admin svg {
+    color: #047857;
+}
+
+.role-badge.staff svg {
+    color: #475569;
+}
+
+/* DARK MODE */
+
+body.dark-mode .role-badge.admin svg {
+    color: #6ee7b7;
+}
+
+body.dark-mode .role-badge.staff svg {
+    color: #cbd5e1;
+}
+
+/* CREATED ON DATE & TIME */
+
+.staff-created {
+    text-align: center;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.staff-created span {
+    display: block;
+    white-space: nowrap;
+}
+
+.staff-created.inactive {
+    color: #94a3b8;
+}
+
+/* DARK MODE */
+
+body.dark-mode .staff-created {
+    color: #cbd5e1;
+}
+
+body.dark-mode .staff-created.inactive {
+    color: #94a3b8;
+}
+
+/* ALIGN CREATED ON COLUMN */
+
+.staff-table th:nth-child(6),
+.staff-table td:nth-child(6) {
+    text-align: center;
+    vertical-align: middle;
+}
+/* ALIGN ACTIONS COLUMN */
+
+.staff-table th:nth-child(7),
+.staff-table td:nth-child(7) {
+    text-align: center;
+    vertical-align: middle;
 }

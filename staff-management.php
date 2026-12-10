@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Staff Management | MediCare Pharmacy</title>
+
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/staff-management.css">
     <link rel="stylesheet" href="css/sidebar.css">
@@ -14,7 +15,6 @@
 </head>
 
 <body>
-
     <?php include "includes/sidebar.php"; ?>
 
     <!-- Main Content -->
@@ -29,22 +29,17 @@
             </div>
 
             <div class="user-profile">
-
                 <div class="user-info">
                     <div class="user-name">Siti Aminah</div>
                     <div class="user-role">Pharmacy Admin</div>
                 </div>
-
                 <div class="avatar avatar-initials"
                     role="img"
                     aria-label="Siti Aminah">
                     SA
                 </div>
-
             </div>
-
         </header>
-
 
         <!-- Dashboard Content -->
         <div class="staff-content">
@@ -57,11 +52,9 @@
             <!-- Page Heading -->
             <div class="staff-page-heading">
                 <h1>Staff Management</h1>
-
                 <button type="button" class="add-staff-btn" id="openAddStaff">
                     + Add New Staff
                 </button>
-
             </div>
 
             <!-- Staff Management Card -->
@@ -69,7 +62,6 @@
 
                 <!-- Search and Filter -->
                 <div class="staff-toolbar">
-
                     <div class="staff-search">
                         <span>⌕</span>
                         <input type="text" id="staffSearch"
@@ -87,12 +79,10 @@
                         <option value="Active">Active</option>
                         <option value="Inactive">Inactive</option>
                     </select>
-
                 </div>
 
                 <!-- Staff Table -->
                 <div class="staff-table-container">
-
                     <table class="staff-table">
                         <thead>
                             <tr>
@@ -105,19 +95,13 @@
                                 <th>ACTIONS</th>
                             </tr>
                         </thead>
-
                         <tbody id="staffTableBody">
-
-                            <!-- Staff records will be added here -->
-
                         </tbody>
                     </table>
-
                 </div>
 
                 <!-- Table Footer -->
                 <div class="staff-table-footer">
-
                     <span id="recordCount">
                         Displaying 0 of 0 pharmacy personnel records
                     </span>
@@ -135,25 +119,14 @@
                         <button type="button" id="nextStaffPage" disabled>
                             Next
                         </button>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
-
-
-
-
     </main>
 
     <!-- ADD NEW STAFF MODAL -->
-
     <div class="staff-modal-overlay" id="addStaffModal" hidden>
-
         <div class="staff-modal" role="dialog"
             aria-modal="true" aria-labelledby="addStaffTitle">
 
@@ -171,7 +144,6 @@
                 </div>
 
                 <div class="modal-heading">
-
                     <div class="modal-title-row">
                         <h2 id="addStaffTitle">Add New Staff</h2>
                         <span class="credential-label">
@@ -182,19 +154,16 @@
                     <p>
                         Create pharmacy staff credential and assign role.
                     </p>
-
                 </div>
 
                 <button type="button" class="modal-close"
                     id="closeAddStaff" aria-label="Close">
                     &times;
                 </button>
-
             </div>
 
             <!-- Staff Form -->
             <form id="addStaffForm">
-
                 <div class="staff-modal-body">
 
                     <!-- Full Legal Name -->
@@ -217,12 +186,10 @@
                                 placeholder="e.g. Farhan bin Zulkifli"
                                 required>
                         </div>
-
                     </div>
 
                     <!-- Staff ID and Username -->
                     <div class="staff-form-row">
-
                         <div class="staff-form-group">
 
                             <div class="form-label-row">
@@ -244,11 +211,9 @@
                                     placeholder="STF-005"
                                     readonly>
                             </div>
-
                         </div>
 
                         <div class="staff-form-group">
-
                             <label for="newStaffUsername">
                                 Username <span>*</span>
                             </label>
@@ -262,9 +227,7 @@
                                     placeholder="farhan.zulkifli"
                                     required>
                             </div>
-
                         </div>
-
                     </div>
 
                     <!-- System Role -->
@@ -316,18 +279,13 @@
                                     </div>
 
                                     <p>Full Authority.</p>
-
                                 </div>
-
                             </label>
-
                         </div>
-
                     </div>
 
                     <!-- Password Fields -->
                     <div class="staff-form-row">
-
                         <div class="staff-form-group">
 
                             <label for="newStaffPassword">
@@ -335,7 +293,6 @@
                             </label>
 
                             <div class="modal-input-group">
-
                                 <span class="input-icon">♙</span>
 
                                 <input type="password"
@@ -352,9 +309,7 @@
                                     aria-label="Show password">
                                     👁
                                 </button>
-
                             </div>
-
                         </div>
 
                         <div class="staff-form-group">
@@ -364,7 +319,6 @@
                             </label>
 
                             <div class="modal-input-group">
-
                                 <span class="input-icon">♙</span>
 
                                 <input type="password"
@@ -380,27 +334,21 @@
                                     aria-label="Show confirm password">
                                     👁
                                 </button>
-
                             </div>
-
                         </div>
-
                     </div>
 
                     <!-- Security Policy -->
                     <div class="security-policy">
-
                         <span class="security-policy-icon">🛡</span>
 
                         <div>
                             <h4>Security Policy Requirement</h4>
-
                             <p>
                                 Requires at least 8 characters including
                                 1 alphabet letter and 1 numerical digit.
                             </p>
                         </div>
-
                     </div>
 
                     <!-- Validation Message -->
@@ -421,17 +369,12 @@
                         class="create-staff-btn">
                         + Create Account
                     </button>
-
                 </div>
-
             </form>
-
         </div>
-
     </div>
 
     <!-- VIEW STAFF DOSSIER MODAL -->
-
     <div class="staff-modal-overlay" id="viewStaffModal" hidden>
 
         <div class="dossier-modal" role="dialog"
@@ -488,55 +431,40 @@
                 <div class="dossier-information">
 
                     <div class="dossier-info-row">
-
                         <span>Staff ID:</span>
-
                         <strong class="dossier-staff-id"
                             id="viewStaffId">
                             STF-001
                         </strong>
-
                     </div>
 
                     <div class="dossier-info-row">
-
                         <span>System Username:</span>
-
                         <strong id="viewStaffUsername">
                             @sitiaminah
                         </strong>
-
                     </div>
 
                     <div class="dossier-info-row">
-
                         <span>Dispensary Status:</span>
-
                         <strong class="dossier-status"
                             id="viewStaffStatus">
                             ● Active
                         </strong>
-
                     </div>
 
                     <div class="dossier-info-row">
-
                         <span>Created on:</span>
-
                         <strong id="viewStaffCreated">
                             18/05/2023, 10.30 AM
                         </strong>
-
                     </div>
 
                     <div class="dossier-info-row">
-
                         <span>Last Updated:</span>
-
                         <strong id="viewStaffUpdated">
                             18/12/2023, 10.30 AM
                         </strong>
-
                     </div>
 
                 </div>
@@ -578,13 +506,10 @@
                 </div>
 
                 <div class="edit-title-group">
-
                     <h2 id="editStaffTitle">Edit Staff</h2>
-
                     <span class="edit-id-badge" id="editStaffBadge">
                         ● STF-001
                     </span>
-
                 </div>
 
                 <button type="button"
@@ -622,7 +547,6 @@
                             <span class="edit-required-note">
                                 All fields required unless marked
                             </span>
-
                         </div>
 
                         <div class="edit-form-grid">
@@ -645,9 +569,7 @@
                                         id="editStaffId"
                                         name="staff_id"
                                         readonly>
-
                                 </div>
-
                             </div>
 
                             <!-- Full Name -->
@@ -668,9 +590,7 @@
                                         id="editStaffName"
                                         name="full_name"
                                         required>
-
                                 </div>
-
                             </div>
 
                             <!-- Username -->
@@ -688,9 +608,7 @@
                                         id="editStaffUsername"
                                         name="username"
                                         required>
-
                                 </div>
-
                             </div>
 
                             <!-- Staff Role -->
@@ -721,22 +639,15 @@
                                         </option>
 
                                     </select>
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     </section>
 
                     <hr class="edit-section-divider">
-
                     <p class="edit-password-description">
-
                         Password fields are left empty unless
                         the Admin wants to reset the password.
-
                     </p>
 
                     <div class="edit-form-grid">
@@ -769,9 +680,7 @@
                                         <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
                                         <circle cx="12" cy="12" r="3" />
                                     </svg>
-
                                 </button>
-
                             </div>
 
                             <small>
@@ -816,17 +725,12 @@
                             <small>
                                 Must match the new password above.
                             </small>
-
                         </div>
-
                     </div>
 
                     <p id="editPasswordMessage" role="status"></p>
-
                     </section>
-
                     <p id="editStaffError" role="alert"></p>
-
                 </div>
 
                 <!-- Modal Footer -->
@@ -835,9 +739,7 @@
                     <button type="button"
                         class="edit-cancel-btn"
                         id="cancelEditStaff">
-
                         Cancel
-
                     </button>
 
                     <button type="submit"
@@ -846,23 +748,16 @@
                         <svg viewBox="0 0 24 24">
                             <path d="m5 12 4 4L19 6" />
                         </svg>
-
                         Save Changes
-
                     </button>
-
                 </div>
-
             </form>
-
         </div>
-
     </div>
 
     <!-- ============================== -->
     <!-- DELETE STAFF MODAL -->
     <!-- ============================== -->
-
     <div class="staff-modal-overlay" id="deleteStaffModal" hidden>
 
         <div class="delete-staff-modal"
@@ -919,11 +814,8 @@
                     id="confirmDeleteStaff">
                     Delete
                 </button>
-
             </div>
-
         </div>
-
     </div>
 
     <script src="js/sidebar.js"></script>

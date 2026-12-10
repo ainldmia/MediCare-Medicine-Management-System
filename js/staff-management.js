@@ -47,6 +47,44 @@ const staffData = [
 let currentStaffPage = 1;
 const staffPerPage = 10;
 
+// ==============================
+// ESCAPE HTML FOR SECURITY
+// ==============================
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+// FORMAT CREATED ON DATE & TIME
+
+function formatStaffDate(value) {
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return value;
+
+    const formattedDate = date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    const formattedTime = date.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    }).replace(":", ".");
+
+    return `
+        <span>${formattedDate}</span>
+        <span>${formattedTime}</span>
+    `;
+}
 
 // DISPLAY STAFF RECORDS
 
@@ -97,7 +135,7 @@ function renderStaffTable(records = staffData) {
             <tr>
 
                 <td>
-                    <span class="staff-id">
+                    <span class="staff-id ${roleClass} ${statusClass}">
                         ${staff.staff_id}
                     </span>
                 </td>
@@ -105,20 +143,26 @@ function renderStaffTable(records = staffData) {
                 <td>
                     <div class="staff-name">
 
-                        <div class="staff-avatar ${roleClass}">
-                            ${initials}
+                       <div class="staff-avatar ${roleClass}">
+                            ${escapeHTML(initials)}
                         </div>
 
-                        <span>${staff.full_name}</span>
+                        <span>${escapeHTML(staff.full_name)}</span>
 
                     </div>
                 </td>
 
-                <td>@${staff.username}</td>
+                <td>@${escapeHTML(staff.username)}</td>
 
                 <td>
                     <span class="role-badge ${roleClass}">
-                        ${staff.role}
+
+                        <i data-lucide="${roleClass === "admin"
+                            ? "badge-check"
+                            : "cross"}"></i>
+
+                        <span>${staff.role}</span>
+
                     </span>
                 </td>
 
@@ -128,7 +172,9 @@ function renderStaffTable(records = staffData) {
                     </span>
                 </td>
 
-                <td>${staff.created_at}</td>
+                <td class="staff-created ${statusClass}">
+                    ${formatStaffDate(staff.created_at)}
+                </td>
 
                 <td>
                   <div class="staff-actions">
@@ -198,7 +244,7 @@ function renderStaffTable(records = staffData) {
 
                     </button>
 
-                </div>  
+                </div>
                 </td>
 
             </tr>
@@ -220,6 +266,9 @@ function renderStaffTable(records = staffData) {
 
     // Update pagination buttons
     renderStaffPagination(totalPages);
+    if (window.lucide) {
+    window.lucide.createIcons();
+    }
 }
 
 // ==============================
@@ -1002,6 +1051,22 @@ document.getElementById("staffTableBody")
             return;
         }
 
+        // Count active pharmacy admins
+        const activeAdminCount = staffData.filter(function (record) {
+            return record.role === "Pharmacy Admin" &&
+                record.status === "Active";
+        }).length;
+
+        // Prevent deactivation of the last active admin
+        if (
+            staff.role === "Pharmacy Admin" &&
+            staff.status === "Active" &&
+            activeAdminCount <= 1
+        ) {
+            alert("The last active Pharmacy Admin account cannot be deactivated.");
+            return;
+        }
+
         // Change staff status
         staff.status = staff.status === "Active"
             ? "Inactive"
@@ -1220,29 +1285,31 @@ document.getElementById("nextStaffPage")
 
     });
 
-    // ==============================
+// ==============================
 // LIVE DATE & TIME
 // ==============================
 
 function updateStaffDateTime() {
+
     const dateTime = document.getElementById("dateTime");
 
     if (!dateTime) return;
 
     const now = new Date();
 
-    const options = {
+    const date = now.toLocaleDateString("en-GB", {
         day: "2-digit",
-        month: "short",
-        year: "numeric",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    const time = now.toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
         hour12: true
-    };
+    });
 
-    dateTime.textContent = now
-        .toLocaleString("en-MY", options)
-        .replace(/\b(am|pm)\b/gi, match => match.toUpperCase());
+    dateTime.textContent = date + ", " + time;
 }
 
 updateStaffDateTime();
