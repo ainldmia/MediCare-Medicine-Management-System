@@ -32,7 +32,7 @@ $transactions = [
         'phone' => '-',
         'customer_type' => 'Walk-in',
         'pricing_type' => 'Normal',
-        'payment_method' => 'QR Pay',
+        'payment_method' => 'DuitNow QR',
         'subtotal' => 42.00,
         'discount' => 0.00,
         'tax' => 2.52,
@@ -322,7 +322,7 @@ $totalRecords = count($transactions);
 
                                         if ($t['payment_method'] === 'Cash') {
                                             $paymentIcon = 'banknote';
-                                        } elseif ($t['payment_method'] === 'QR Pay') {
+                                        } elseif ($t['payment_method'] === 'DuitNow QR') {
                                             $paymentIcon = 'qr-code';
                                         } elseif ($t['payment_method'] === 'Card') {
                                             $paymentIcon = 'credit-card';
