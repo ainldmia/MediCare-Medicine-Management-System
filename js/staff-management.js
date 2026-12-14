@@ -75,15 +75,38 @@ function formatStaffDate(value) {
     });
 
     const formattedTime = date.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-    }).replace(":", ".");
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true
+});
 
     return `
         <span>${formattedDate}</span>
         <span>${formattedTime}</span>
     `;
+}
+
+// FORMAT STAFF DOSSIER DATE & TIME
+
+function formatDossierDate(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(value);
+    if (isNaN(date.getTime())) return value;
+
+    const formattedDate = date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    const formattedTime = date.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    });
+
+    return formattedDate + ", " + formattedTime;
 }
 
 // DISPLAY STAFF RECORDS
@@ -390,14 +413,12 @@ const addStaffForm = document.getElementById("addStaffForm");
 function generateStaffId() {
 
     const highestId = staffData.reduce(function (max, staff) {
-
-        const number = parseInt(staff.staff_id.split("-")[1], 10);
-
+        const match = String(staff.staff_id).match(/^STF-?(\d+)$/i);
+        const number = match ? parseInt(match[1], 10) : 0;
         return Math.max(max, number);
-
     }, 0);
 
-    return "STF-" + String(highestId + 1).padStart(3, "0");
+    return "STF" + String(highestId + 1).padStart(3, "0");
 }
 
 // Open Modal
@@ -655,10 +676,10 @@ function openStaffDossier(staffId) {
         "● " + staff.status;
 
     document.getElementById("viewStaffCreated").textContent =
-        staff.created_at;
+        formatDossierDate(staff.created_at);
 
     document.getElementById("viewStaffUpdated").textContent =
-        staff.updated_at || "Not available";
+        formatDossierDate(staff.updated_at);
 
     // Change role and avatar colour
     const isStaff = staff.role === "Pharmacy Staff";
