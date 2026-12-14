@@ -521,3 +521,20 @@ body.dark-mode .expiry-icon {
     background: #312e81;
     color: #fbbf24;
 }
+
+/* ========================================
+   CATEGORY & EXPIRY DATE TYPOGRAPHY
+======================================== */
+
+/* Category and Expiry Date */
+.dashboard-tables .dashboard-card:first-child td:nth-child(2),
+.dashboard-tables .dashboard-card:last-child td:nth-child(3) {
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Dark Mode */
+body.dark-mode .dashboard-tables .dashboard-card:first-child td:nth-child(2),
+body.dark-mode .dashboard-tables .dashboard-card:last-child td:nth-child(3) {
+    color: #cbd5e1;
+}
