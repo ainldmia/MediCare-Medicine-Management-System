@@ -1,44 +1,52 @@
-// TEMPORARY SAMPLE STAFF DATA
-// Replace with database data during backend integration
+// ==============================
+// STAFF DATA FROM DATABASE
+// ==============================
 
-const staffData = [
-    {
-        staff_id: "STF001",
-        full_name: "Siti Aminah",
-        username: "siti.aminah",
-        role: "Pharmacy Admin",
-        status: "Active",
-        created_at: "18 May 2023, 10:30 AM",
-        updated_at: "18 December 2023, 10:30 AM"
-    },
-    {
-        staff_id: "STF002",
-        full_name: "Muhammad Hakim",
-        username: "hakim",
-        role: "Pharmacy Staff",
-        status: "Active",
-        created_at: "22 June 2023, 09:15 AM",
-        updated_at: "25 June 2023, 11:15 AM"
-    },
-    {
-        staff_id: "STF003",
-        full_name: "Nur Aisyah",
-        username: "nuraisyah",
-        role: "Pharmacy Staff",
-        status: "Active",
-        created_at: "15 July 2023, 02:45 PM",
-        updated_at: "20 July 2023, 02:30 PM"
-    },
-    {
-        staff_id: "STF004",
-        full_name: "Daniel Tan",
-        username: "danieltan",
-        role: "Pharmacy Staff",
-        status: "Inactive",
-        created_at: "10 August 2023, 11:20 AM",
-        updated_at: "15 August 2023, 09:45 AM"
+// Retrieve CSRF token
+const csrfToken = document.querySelector(
+    'meta[name="csrf-token"]'
+).content;
+
+let staffData = [];
+
+// Retrieve staff records from API
+async function loadStaffData() {
+
+    try {
+
+        const response = await fetch("api/staff-api.php", {
+            method: "GET",
+            cache: "no-store"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to retrieve staff records."
+            );
+        }
+
+        staffData = result.data;
+
+        filterStaff();
+
+    } catch (error) {
+
+        console.error("Staff API Error:", error);
+
+        document.getElementById("staffTableBody").innerHTML = `
+            <tr>
+                <td colspan="7" class="no-records">
+                    Unable to load staff records.
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("recordCount").textContent =
+            "Displaying 0 of 0 pharmacy personnel records";
     }
-];
+}
 
 // ==============================
 // PAGINATION VARIABLES
@@ -64,9 +72,9 @@ function escapeHTML(value) {
 
 function formatStaffDate(value) {
 
-    const date = new Date(value);
+    const date = new Date(String(value).replace(" ", "T"));
 
-    if (isNaN(date.getTime())) return value;
+    if (isNaN(date.getTime())) return escapeHTML(value);
 
     const formattedDate = date.toLocaleDateString("en-GB", {
         day: "2-digit",
@@ -91,7 +99,7 @@ function formatStaffDate(value) {
 function formatDossierDate(value) {
     if (!value) return "Not available";
 
-    const date = new Date(value);
+    const date = new Date(String(value).replace(" ", "T"));
     if (isNaN(date.getTime())) return value;
 
     const formattedDate = date.toLocaleDateString("en-GB", {
@@ -159,7 +167,7 @@ function renderStaffTable(records = staffData) {
 
                 <td>
                     <span class="staff-id ${roleClass} ${statusClass}">
-                        ${staff.staff_id}
+                        ${escapeHTML(staff.staff_id)}
                     </span>
                 </td>
 
@@ -205,7 +213,7 @@ function renderStaffTable(records = staffData) {
                     <!-- View Staff -->
                     <button type="button"
                         class="action-btn view-staff-btn"
-                        data-id="${staff.staff_id}"
+                        data-id="${escapeHTML(staff.staff_id)}"
                         title="View Staff"
                         aria-label="View Staff">
 
@@ -219,7 +227,7 @@ function renderStaffTable(records = staffData) {
                    <!-- Edit Staff -->
                     <button type="button"
                         class="action-btn edit-staff-btn"
-                        data-id="${staff.staff_id}"
+                        data-id="${escapeHTML(staff.staff_id)}"
                         title="Edit Staff"
                         aria-label="Edit Staff">
 
@@ -233,7 +241,7 @@ function renderStaffTable(records = staffData) {
                     <!-- Activate / Deactivate -->
                     <button type="button"
                         class="action-btn toggle-status-btn ${staff.status === "Inactive" ? "activate" : ""}"
-                        data-id="${staff.staff_id}"
+                        data-id="${escapeHTML(staff.staff_id)}"
                         title="${staff.status === "Active" ? "Deactivate Account" : "Activate Account"}"
                         aria-label="${staff.status === "Active" ? "Deactivate Account" : "Activate Account"}">
 
@@ -254,7 +262,7 @@ function renderStaffTable(records = staffData) {
                     <!-- Delete Staff -->
                     <button type="button"
                         class="action-btn delete delete-staff-btn"
-                        data-id="${staff.staff_id}"
+                        data-id="${escapeHTML(staff.staff_id)}"
                         title="Delete Staff"
                         aria-label="Delete Staff">
 
@@ -330,8 +338,6 @@ function renderStaffPagination(totalPages) {
     nextButton.disabled = currentStaffPage >= totalPages;
 }
 
-// Run function
-renderStaffTable();
 
 // ==============================
 // SEARCH AND FILTER STAFF
@@ -413,7 +419,7 @@ const addStaffForm = document.getElementById("addStaffForm");
 function generateStaffId() {
 
     const highestId = staffData.reduce(function (max, staff) {
-        const match = String(staff.staff_id).match(/^STF-?(\d+)$/i);
+        const match = String(staff.staff_id).match(/^STF(\d+)$/i);
         const number = match ? parseInt(match[1], 10) : 0;
         return Math.max(max, number);
     }, 0);
@@ -535,10 +541,9 @@ openAddStaff.addEventListener("click", function () {
 // ADD STAFF FORM VALIDATION
 // ==============================
 
-addStaffForm.addEventListener("submit", function (event) {
+addStaffForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
-    const staffId = document.getElementById("newStaffId").value;
     const fullName = document.getElementById("newStaffName").value.trim();
     const username = document.getElementById("newStaffUsername").value.trim();
     const password = document.getElementById("newStaffPassword").value;
@@ -581,48 +586,71 @@ addStaffForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // Generate current date and time
-    const currentDate = new Date().toLocaleString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-    }).toUpperCase().replace(
-        /\b[A-Z][A-Z][A-Z]\b/g,
-        month => month.charAt(0) + month.slice(1).toLowerCase()
+    // Submit new staff account to database
+    const submitButton = addStaffForm.querySelector(
+        'button[type="submit"]'
     );
 
-    // Create temporary staff record
-    const newStaff = {
+    submitButton.disabled = true;
 
-    staff_id: staffId,
-    full_name: fullName,
-    username: username,
-    role: role,
-    status: "Active",
-    created_at: currentDate,
-    updated_at: currentDate
+    try {
 
-};
+        const response = await fetch("api/staff-api.php", {
 
-    // Add staff to temporary data
-    staffData.push(newStaff);
+            method: "POST",
 
-    // Reset search and filters
-    staffSearch.value = "";
-    roleFilter.value = "";
-    statusFilter.value = "";
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": csrfToken
+            },
 
-    // Refresh staff table
-    renderStaffTable();
+            body: JSON.stringify({
+                full_name: fullName,
+                username: username,
+                password: password,
+                confirm_password: confirmPassword,
+                role: role
+            })
 
-    // Close modal
-    closeStaffModal();
+        });
 
-    // Success message
-    alert("Staff account created successfully! (Demo only)");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            errorMessage.textContent =
+                result.message || "Unable to create staff account.";
+
+            return;
+        }
+
+        // Reset search and filters
+        staffSearch.value = "";
+        roleFilter.value = "";
+        statusFilter.value = "";
+
+        currentStaffPage = 1;
+
+        // Reload staff records from database
+        await loadStaffData();
+
+        // Close modal
+        closeStaffModal();
+
+        // Success message
+        alert("Staff account created successfully!");
+
+    } catch (error) {
+
+        console.error("Create Staff Error:", error);
+
+        errorMessage.textContent =
+            "Unable to connect to the server. Please try again.";
+
+    } finally {
+
+        submitButton.disabled = false;
+    }
 
 });
 
@@ -921,7 +949,7 @@ editPasswordToggleButtons.forEach(function (button) {
 // SAVE EDIT STAFF CHANGES
 // ==============================
 
-editStaffForm.addEventListener("submit", function (event) {
+editStaffForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
@@ -1007,42 +1035,64 @@ editStaffForm.addEventListener("submit", function (event) {
         return;
     }
 
-    // Generate current date and time
-    const currentDate = new Date().toLocaleString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-    }).toUpperCase().replace(
-        /\b[A-Z][A-Z][A-Z]\b/g,
-        month => month.charAt(0) + month.slice(1).toLowerCase()
+    // Submit updated staff information to database
+    const submitButton = editStaffForm.querySelector(
+        'button[type="submit"]'
     );
 
-    // Update temporary staff information
-    if (informationChanged) {
-        staff.full_name = fullName;
-        staff.username = username;
-        staff.role = role;
-        staff.updated_at = currentDate;
-    }
+    submitButton.disabled = true;
 
-    // Refresh staff table
-    filterStaff();
+    try {
 
-    // Close modal
-    closeEditStaffModal();
+        const response = await fetch("api/staff-api.php", {
 
-    // Demo success message
-    if (passwordRequested) {
-        alert(
-            "Password validation successful. Password reset requires backend integration."
-        );
+            method: "PUT",
 
-    } else {
-        alert("Staff information updated successfully! (Demo only)");
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": csrfToken
+            },
 
+            body: JSON.stringify({
+                staff_id: selectedStaffId,
+                full_name: fullName,
+                username: username,
+                role: role,
+                password: newPassword,
+                confirm_password: confirmPassword
+            })
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            errorMessage.textContent =
+                result.message || "Unable to update staff account.";
+
+            return;
+        }
+
+        // Reload staff records from database
+        await loadStaffData();
+
+        // Close edit modal
+        closeEditStaffModal();
+
+        // Success message
+        alert("Staff information updated successfully!");
+
+    } catch (error) {
+
+        console.error("Update Staff Error:", error);
+
+        errorMessage.textContent =
+            "Unable to connect to the server. Please try again.";
+
+    } finally {
+
+        submitButton.disabled = false;
     }
 
 });
@@ -1052,7 +1102,7 @@ editStaffForm.addEventListener("submit", function (event) {
 // ==============================
 
 document.getElementById("staffTableBody")
-    .addEventListener("click", function (event) {
+    .addEventListener("click", async function (event) {
 
         const statusButton = event.target.closest(
             ".toggle-status-btn"
@@ -1088,29 +1138,63 @@ document.getElementById("staffTableBody")
             return;
         }
 
-        // Change staff status
-        staff.status = staff.status === "Active"
-            ? "Inactive"
-            : "Active";
+        // Determine new account status
+const newStatus = staff.status === "Active"
+    ? "Inactive"
+    : "Active";
 
-        // Update last modified date and time
-        staff.updated_at = new Date().toLocaleString("en-GB", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: true
-        }).toUpperCase().replace(
-            /\b[A-Z][A-Z][A-Z]\b/g,
-            month => month.charAt(0) + month.slice(1).toLowerCase()
-        );
+statusButton.disabled = true;
 
-        // Refresh staff table
-        filterStaff();
+try {
+
+    const response = await fetch("api/staff-api.php", {
+
+        method: "PATCH",
+
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRF-Token": csrfToken
+        },
+
+        body: JSON.stringify({
+            staff_id: staffId,
+            status: newStatus
+        })
 
     });
 
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+
+        alert(
+            result.message ||
+            "Unable to update staff status."
+        );
+
+        return;
+    }
+
+    // Reload staff records from database
+    await loadStaffData();
+
+    // Success message
+    alert(result.message);
+
+} catch (error) {
+
+    console.error("Update Staff Status Error:", error);
+
+    alert(
+        "Unable to connect to the server. Please try again."
+    );
+
+} finally {
+
+    statusButton.disabled = false;
+}
+
+    });
 
 // ==============================
 // DELETE STAFF MODAL
@@ -1230,7 +1314,7 @@ document.addEventListener("keydown", function (event) {
 // CONFIRM DELETE STAFF ACCOUNT
 // ==============================
 
-confirmDeleteStaff.addEventListener("click", function () {
+confirmDeleteStaff.addEventListener("click", async function () {
 
     const staffIndex = staffData.findIndex(function (staff) {
 
@@ -1264,45 +1348,93 @@ confirmDeleteStaff.addEventListener("click", function () {
         return;
     }
 
-    // Remove staff from temporary data
-    staffData.splice(staffIndex, 1);
+    // Delete staff account from database
+    if (confirmDeleteStaff.disabled) {
+        return;
+    }
 
-    // Close modal
-    closeDeleteStaffModal();
+    confirmDeleteStaff.disabled = true;
 
-    // Refresh staff table
-    filterStaff();
+    try {
 
-    staffSearch.focus();
+        const response = await fetch("api/staff-api.php", {
 
-    // Success message
-    alert("Staff account deleted successfully! (Demo only)");
+            method: "DELETE",
 
-});
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": csrfToken
+            },
 
-// ==============================
-// PAGINATION NAVIGATION
-// ==============================
+            body: JSON.stringify({
+                staff_id: staff.staff_id
+            })
 
-document.getElementById("prevStaffPage")
-    .addEventListener("click", function () {
+        });
 
-        if (currentStaffPage > 1) {
+        const result = await response.json();
 
-            currentStaffPage--;
+        if (!response.ok || !result.success) {
 
-            filterStaff();
+            alert(
+                result.message ||
+                "Unable to delete staff account."
+            );
 
+            return;
         }
 
+        // Close delete modal
+        closeDeleteStaffModal();
+
+        // Reset pagination
+        currentStaffPage = 1;
+
+        // Reload staff records from database
+        await loadStaffData();
+
+        staffSearch.focus();
+
+        // Success message
+        alert(result.message);
+
+    } catch (error) {
+
+        console.error("Delete Staff Error:", error);
+
+        alert(
+            "Unable to connect to the server. Please try again."
+        );
+
+    } finally {
+
+        confirmDeleteStaff.disabled = false;
+    }
     });
 
-document.getElementById("nextStaffPage")
-    .addEventListener("click", function () {
+    // ==============================
+    // PAGINATION NAVIGATION
+    // ==============================
 
-        currentStaffPage++;
+    document.getElementById("prevStaffPage")
+        .addEventListener("click", function () {
 
-        filterStaff();
+            if (currentStaffPage > 1) {
+
+                currentStaffPage--;
+
+                filterStaff();
+
+            }
+
+        });
+
+    document.getElementById("nextStaffPage")
+        .addEventListener("click", function () {
+
+            currentStaffPage++;
+
+            filterStaff();
 
     });
 
@@ -1335,3 +1467,6 @@ function updateStaffDateTime() {
 
 updateStaffDateTime();
 setInterval(updateStaffDateTime, 1000);
+
+// Load staff records from database
+loadStaffData();

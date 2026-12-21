@@ -1,7 +1,74 @@
+<?php
+session_start();
+
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/auth/session-check.php';
+
+// Validate current staff session
+if (!validateStaffSession($conn)) {
+
+    // Clear session variables
+    $_SESSION = [];
+
+    // Remove session cookie
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params["path"],
+            $params["domain"],
+            $params["secure"],
+            $params["httponly"]
+        );
+    }
+
+    // Destroy invalid session
+    session_destroy();
+
+    // Redirect to login page
+    header("Location: index.php");
+    exit();
+}
+
+// Restrict access to Pharmacy Admin
+if ($_SESSION['role'] !== 'Pharmacy Admin') {
+
+    header("Location: dashboard.php");
+    exit();
+}
+
+$staffName = $_SESSION['full_name'];
+$staffRole = $_SESSION['role'];
+
+// Generate CSRF token
+if (empty($_SESSION['csrf_token'])) {
+
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// Generate avatar initials
+$nameParts = preg_split('/\s+/', trim($staffName));
+$initials = '';
+
+foreach (array_slice($nameParts, 0, 2) as $part) {
+    $initials .= strtoupper(substr($part, 0, 1));
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta name="csrf-token"
+        content="<?php echo htmlspecialchars(
+                        $_SESSION['csrf_token'],
+                        ENT_QUOTES,
+                        'UTF-8'
+                    ); ?>">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -30,13 +97,19 @@
 
             <div class="user-profile">
                 <div class="user-info">
-                    <div class="user-name">Siti Aminah</div>
-                    <div class="user-role">Pharmacy Admin</div>
+                    <div class="user-name">
+                        <?php echo htmlspecialchars($staffName); ?>
+                    </div>
+
+                    <div class="user-role">
+                        <?php echo htmlspecialchars($staffRole); ?>
+                    </div>
                 </div>
+
                 <div class="avatar avatar-initials"
                     role="img"
-                    aria-label="Siti Aminah">
-                    SA
+                    aria-label="<?php echo htmlspecialchars($staffName); ?>">
+                    <?php echo htmlspecialchars($initials); ?>
                 </div>
             </div>
         </header>
