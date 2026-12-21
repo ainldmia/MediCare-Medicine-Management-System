@@ -1,3 +1,101 @@
+<?php
+session_start();
+
+// Load database connection
+require_once __DIR__ . '/config/database.php';
+
+// Load session validation
+require_once __DIR__ . '/auth/session-check.php';
+
+// Validate current staff session
+if (!validateStaffSession($conn)) {
+
+    // Clear session variables
+    $_SESSION = [];
+
+    // Remove session cookie
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params["path"],
+            $params["domain"],
+            $params["secure"],
+            $params["httponly"]
+        );
+    }
+
+    // Destroy invalid session
+    session_destroy();
+
+    // Redirect to login page
+    header("Location: index.php");
+    exit();
+}
+
+// Retrieve logged-in staff information
+$staffName = $_SESSION['full_name'];
+$staffRole = $_SESSION['role'];
+
+// Retrieve low-stock and out-of-stock medicines
+$lowStockQuery = "
+    SELECT
+        m.medicine_id,
+        m.medicine_name,
+        m.dosage,
+        m.dosage_form,
+        m.category,
+        m.brand_name,
+        m.minimum_stock,
+        COALESCE(SUM(mb.stock_quantity), 0) AS total_stock
+    FROM medicine m
+    LEFT JOIN medicine_batch mb
+        ON m.medicine_id = mb.medicine_id
+        AND mb.expiry_date >= CURDATE()
+    GROUP BY
+        m.medicine_id,
+        m.medicine_name,
+        m.dosage,
+        m.dosage_form,
+        m.category,
+        m.brand_name,
+        m.minimum_stock
+    HAVING total_stock < m.minimum_stock
+        OR total_stock = 0
+    ORDER BY total_stock ASC, m.medicine_name ASC
+";
+
+$lowStockResult = $conn->query($lowStockQuery);
+
+// Retrieve near-expiry medicine batches
+$nearExpiryQuery = "
+    SELECT
+        m.medicine_name,
+        m.dosage,
+        m.brand_name,
+        m.dosage_form,
+        mb.batch_number,
+        mb.expiry_date
+    FROM medicine_batch mb
+    INNER JOIN medicine m
+        ON mb.medicine_id = m.medicine_id
+    WHERE mb.expiry_date BETWEEN CURDATE()
+        AND DATE_ADD(CURDATE(), INTERVAL 90 DAY)
+        AND mb.stock_quantity > 0
+    ORDER BY mb.expiry_date ASC
+";
+
+$nearExpiryResult = $conn->query($nearExpiryQuery);
+
+// Count near-expiry batches
+$nearExpiryCount = $nearExpiryResult
+    ? $nearExpiryResult->num_rows
+    : 0;
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -33,13 +131,28 @@
             <div class="user-profile">
 
                 <div class="user-info">
-                    <div class="user-name">Siti Aminah</div>
-                    <div class="user-role">Pharmacy Admin</div>
+                    <div class="user-name">
+                        <?= htmlspecialchars($staffName) ?>
+                    </div>
+                    <div class="user-role">
+                        <?= htmlspecialchars($staffRole) ?>
+                    </div>
                 </div>
 
                 <div class="avatar avatar-initials"
                     role="img"
-                    aria-label="Siti Aminah">SA</div>
+                    aria-label="<?= htmlspecialchars($staffName) ?>">
+                    <?php
+                    $nameParts = preg_split('/\s+/', trim($staffName));
+                    $initials = '';
+
+                    foreach (array_slice($nameParts, 0, 2) as $part) {
+                        $initials .= strtoupper(substr($part, 0, 1));
+                    }
+
+                    echo htmlspecialchars($initials);
+                    ?>
+                </div>
 
             </div>
 
@@ -55,7 +168,7 @@
                 <span>Pharmacy Shift</span>
 
                 <h1>
-                    Selamat Datang, Pharmacist Siti Aminah
+                    Selamat Datang, Pharmacist <?= htmlspecialchars($staffName) ?>
                 </h1>
 
             </div>
@@ -92,100 +205,96 @@
                             </thead>
 
                             <tbody>
-                                <tr>
-                                    <td>
-                                        <strong>Paracetamol 500mg</strong>
-                                        <small>Panadol Actifast • Tablet</small>
-                                    </td>
-                                    <td>Analgesic</td>
-                                    <td>
-                                        <div class="stock-buffer">
-                                            <span class="stock-quantity">41 boxes</span>
-                                            <span class="stock-minimum">Min: 50</span>
+                                <?php if ($lowStockResult && $lowStockResult->num_rows > 0): ?>
 
-                                            <div class="stock-progress">
-                                                <div class="stock-progress-fill"
-                                                    style="width: 82%;"></div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td><span class="status low">Low Stock</span></td>
-                                    <td><a href="medicine-inventory.php" class="restock-button">Restock</a></td>
-                                </tr>
+                                    <?php while ($row = $lowStockResult->fetch_assoc()): ?>
 
-                                <tr>
-                                    <td>
-                                        <strong>Amoxicillin 250mg</strong>
-                                        <small>Amoxil • Capsule</small>
-                                    </td>
-                                    <td>Antibiotic</td>
-                                    <td>
-                                        <div class="stock-buffer">
-                                            <span class="stock-quantity">9 bottles</span>
-                                            <span class="stock-minimum">Min: 50</span>
+                                        <?php
+                                        $stock = (int) $row['total_stock'];
+                                        $minimum = (int) $row['minimum_stock'];
 
-                                            <div class="stock-progress">
-                                                <div class="stock-progress-fill"
-                                                    style="width: 18%;"></div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td><span class="status critical">Critically Low</span></td>
-                                    <td><a href="medicine-inventory.php" class="restock-button">Restock</a></td>
-                                </tr>
+                                        // Calculate stock percentage
+                                        $percentage = $minimum > 0
+                                            ? min(100, ($stock / $minimum) * 100)
+                                            : 0;
 
-                                <tr>
-                                    <td>
-                                        <strong>Cetirizine 10mg</strong>
-                                        <small>Zyrtec • Tablet</small>
-                                    </td>
-                                    <td>Antihistamine</td>
-                                    <td>
-                                        <div class="stock-buffer">
-                                            <span class="stock-quantity">8 boxes</span>
-                                            <span class="stock-minimum">Min: 30</span>
+                                        // Determine stock status
+                                        if ($stock === 0) {
+                                            $status = 'Out of Stock';
+                                            $statusClass = 'out-of-stock';
+                                        } elseif ($stock <= ($minimum * 0.5)) {
+                                            $status = 'Critically Low';
+                                            $statusClass = 'critical';
+                                        } else {
+                                            $status = 'Low Stock';
+                                            $statusClass = 'low';
+                                        }
+                                        ?>
 
-                                            <div class="stock-progress">
-                                                <div class="stock-progress-fill"
-                                                    style="width: 26.67%;"></div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td><span class="status critical">Critically Low</span></td>
-                                    <td><a href="medicine-inventory.php" class="restock-button">
-                                            Restock
-                                        </a></td>
-                                </tr>
+                                        <tr>
+                                            <td>
+                                                <strong>
+                                                    <?= htmlspecialchars($row['medicine_name'] . ' ' . $row['dosage']) ?>
+                                                </strong>
 
-                                <tr>
-                                    <td>
-                                        <strong>Metformin 500mg</strong>
-                                        <small>Glucophage • Tablet</small>
-                                    </td>
+                                                <small>
+                                                    <?= htmlspecialchars($row['brand_name'] ?? '') ?>
+                                                    •
+                                                    <?= htmlspecialchars($row['dosage_form']) ?>
+                                                </small>
+                                            </td>
 
-                                    <td>Antidiabetic</td>
+                                            <td>
+                                                <?= htmlspecialchars($row['category']) ?>
+                                            </td>
 
-                                    <td>
-                                        <div class="stock-buffer">
-                                            <span class="stock-quantity">45 boxes</span>
-                                            <span class="stock-minimum">Min: 50</span>
+                                            <td>
+                                                <div class="stock-buffer">
 
-                                            <div class="stock-progress">
-                                                <div class="stock-progress-fill"
-                                                    style="width: 90%;"></div>
-                                            </div>
-                                        </div>
-                                    </td>
+                                                    <span class="stock-quantity">
+                                                        <?= $stock ?> units
+                                                    </span>
 
-                                    <td>
-                                        <span class="status low">Low Stock</span>
-                                    </td>
+                                                    <span class="stock-minimum">
+                                                        Min: <?= $minimum ?>
+                                                    </span>
 
-                                    <td>
-                                        <a href="medicine-inventory.php" class="restock-button">Restock</a>
-                                    </td>
-                                </tr>
+                                                    <div class="stock-progress">
+                                                        <div class="stock-progress-fill"
+                                                            style="width: <?= $percentage ?>%;">
+                                                        </div>
+                                                    </div>
 
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                <span class="status <?= $statusClass ?>">
+                                                    <?= $status ?>
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <a href="medicine-inventory.php"
+                                                    class="restock-button">
+                                                    Restock
+                                                </a>
+                                            </td>
+                                        </tr>
+
+                                    <?php endwhile; ?>
+
+                                <?php else: ?>
+
+                                    <tr>
+                                        <td colspan="5" style="text-align: center;">
+                                            <?= $lowStockResult
+                                                ? 'No low-stock medicines found.'
+                                                : 'Unable to retrieve stock data.' ?>
+                                        </td>
+                                    </tr>
+
+                                <?php endif; ?>
                             </tbody>
                         </table>
 
@@ -209,7 +318,8 @@
                         </div>
 
                         <span class="batch-alert-count">
-                            4 Batches Alerted
+                            <?= $nearExpiryCount ?>
+                            <?= $nearExpiryCount === 1 ? 'Batch Alerted' : 'Batches Alerted' ?>
                         </span>
                     </div>
 
@@ -225,45 +335,54 @@
                             </thead>
 
                             <tbody>
-                                <tr>
-                                    <td>
-                                        <strong>Amlodipine Besylate 5mg</strong>
-                                        <small>Norvasc • Tablet</small>
-                                    </td>
-                                    <td><span class="batch-badge">AML001</span></td>
-                                    <td>29/12/2026</td>
-                                    <td><span class="expiry-text" data-expiry="2026-12-29">--</span></td>
-                                </tr>
+                                <?php if ($nearExpiryResult && $nearExpiryResult->num_rows > 0): ?>
 
-                                <tr>
-                                    <td>
-                                        <strong>Vitamin C 500mg</strong>
-                                        <small>Redoxon • Tablet</small>
-                                    </td>
-                                    <td><span class="batch-badge">VTC001</span></td>
-                                    <td>03/01/2027</td>
-                                    <td><span class="expiry-text" data-expiry="2027-01-03">--</span></td>
-                                </tr>
+                                    <?php while ($row = $nearExpiryResult->fetch_assoc()): ?>
 
-                                <tr>
-                                    <td>
-                                        <strong>Loratadine 10mg</strong>
-                                        <small>Clarityn • Tablet</small>
-                                    </td>
-                                    <td><span class="batch-badge">LOR001</span></td>
-                                    <td>06/01/2027</td>
-                                    <td><span class="expiry-text" data-expiry="2027-01-06">--</span></td>
-                                </tr>
+                                        <tr>
+                                            <td>
+                                                <strong>
+                                                    <?= htmlspecialchars($row['medicine_name'] . ' ' . $row['dosage']) ?>
+                                                </strong>
 
-                                <tr>
-                                    <td>
-                                        <strong>Cough Syrup 35mg</strong>
-                                        <small>Prospan • Syrup</small>
-                                    </td>
-                                    <td><span class="batch-badge">COU001</span></td>
-                                    <td>08/01/2027</td>
-                                    <td><span class="expiry-text" data-expiry="2027-01-08">--</span></td>
-                                </tr>
+                                                <small>
+                                                    <?= htmlspecialchars($row['brand_name'] ?? '') ?>
+                                                    •
+                                                    <?= htmlspecialchars($row['dosage_form']) ?>
+                                                </small>
+                                            </td>
+
+                                            <td>
+                                                <span class="batch-badge">
+                                                    <?= htmlspecialchars($row['batch_number']) ?>
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <?= date('d/m/Y', strtotime($row['expiry_date'])) ?>
+                                            </td>
+
+                                            <td>
+                                                <span class="expiry-text"
+                                                    data-expiry="<?= htmlspecialchars($row['expiry_date']) ?>">
+                                                    --
+                                                </span>
+                                            </td>
+                                        </tr>
+
+                                    <?php endwhile; ?>
+
+                                <?php else: ?>
+
+                                    <tr>
+                                        <td colspan="4" style="text-align: center;">
+                                            <?= $nearExpiryResult
+                                                ? 'No near-expiry batches found.'
+                                                : 'Unable to retrieve expiry data.' ?>
+                                        </td>
+                                    </tr>
+
+                                <?php endif; ?>
                             </tbody>
                         </table>
                     </div>
