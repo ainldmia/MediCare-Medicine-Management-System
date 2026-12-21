@@ -1,0 +1,2301 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    background-color: #f4f7fa;
+    color: #1e293b;
+}
+
+body *,
+button,
+input,
+select,
+textarea {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ==============================
+   STAFF MANAGEMENT PAGE
+============================== */
+
+.staff-content {
+    padding: 30px 35px;
+}
+
+/* Admin Access Label */
+
+.admin-access {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #ccf5e8;
+    color: #065f46;
+    padding: 7px 12px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Page Heading */
+
+.staff-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    margin-bottom: 22px;
+}
+
+.staff-page-heading h1 {
+    font-size: 30px;
+    color: #102033;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Add New Staff Button */
+
+.add-staff-btn {
+    background-color: #10b981;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-staff-btn:hover {
+    background-color: #059669;
+}
+
+/* Staff Management Card */
+
+.staff-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+/* Search and Filter Toolbar */
+
+.staff-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+}
+
+/* Search Bar */
+
+.staff-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    background-color: #ffffff;
+    border: 1px solid #edf0f5;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.staff-search span {
+    color: #536078;
+    font-size: 20px;
+}
+
+.staff-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: #102033;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.staff-search input::placeholder {
+    color: #929bad;
+}
+
+/* Filter Dropdowns */
+
+.staff-toolbar select {
+    background-color: #edf2fc;
+    color: #102033;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+#roleFilter {
+    width: 145px;
+}
+
+#statusFilter {
+    width: 110px;
+}
+
+/* Staff Table */
+
+.staff-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.staff-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.staff-table thead {
+    background-color: #edf2fc;
+}
+
+.staff-table th {
+    padding: 14px 15px;
+
+
+    color: #536078;
+    letter-spacing: 0.3px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.staff-table td {
+    padding: 18px 15px;
+
+    color: #536078;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.staff-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Staff ID */
+
+.staff-id {
+    color: #047857;
+    font-weight: 500;
+}
+
+/* Staff Name and Avatar */
+
+.staff-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #102033;
+    font-weight: 600;
+}
+
+.staff-avatar {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background-color: #dbe7ff;
+    color: #102033;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.staff-avatar.admin {
+    background-color: #6ee7b7;
+    color: #064e3b;
+}
+
+/* Role Authorization */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.role-badge.admin {
+    background-color: #a7f3d0;
+    color: #064e3b;
+}
+
+.role-badge.staff {
+    background-color: #e1eafb;
+    color: #536078;
+}
+
+/* Account Status */
+
+.staff-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.staff-status.active {
+    background-color: #e8faf3;
+    color: #059669;
+}
+
+.staff-status.inactive {
+    background-color: #e8eefb;
+    color: #7c8598;
+}
+
+/* Action Icons */
+
+.staff-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #536078;
+    cursor: pointer;
+    padding: 0;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.action-btn:hover {
+    color: #10b981;
+}
+
+.action-btn.activate {
+    color: #059669;
+}
+
+.action-btn.delete:hover {
+    color: #dc2626;
+}
+
+/* Table Footer */
+
+.staff-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #edf2fc;
+    padding: 14px 16px;
+    font-size: 12px;
+    color: #475569;
+}
+
+/* Pagination */
+
+.pagination span {
+    color: #047857;
+    font-weight: 600;
+}
+
+/* ==============================
+   DARK MODE
+============================== */
+
+body.dark-mode .staff-page-heading h1 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .staff-card {
+    background-color: #1e293b;
+}
+
+body.dark-mode .staff-search {
+    background-color: #334155;
+    border-color: #475569;
+}
+
+body.dark-mode .staff-search input {
+    color: #f1f5f9;
+}
+
+body.dark-mode .staff-toolbar select {
+    background-color: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .staff-table thead,
+body.dark-mode .staff-table-footer {
+    background-color: #334155;
+}
+
+body.dark-mode .staff-table th,
+body.dark-mode .staff-table td {
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+body.dark-mode .staff-table tbody tr:hover {
+    background-color: #293548;
+}
+
+body.dark-mode .staff-name {
+    color: #f1f5f9;
+}
+
+body.dark-mode .staff-table-footer,
+body.dark-mode .action-btn {
+    color: #cbd5e1;
+}
+
+
+body.dark-mode .pagination span,
+body.dark-mode .staff-id {
+    color: #6ee7b7;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1000px) {
+
+    .staff-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .staff-search {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .staff-content {
+        padding: 20px 15px;
+    }
+
+    .staff-page-heading {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .staff-page-heading h1 {
+        font-size: 24px;
+    }
+
+    .staff-table-footer {
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 12.5px;
+        font-weight: 400;
+    }
+}
+
+/* Staff Action SVG Icons */
+
+.staff-actions .action-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* No Staff Records */
+
+.staff-table td.no-records {
+    text-align: center;
+    padding: 40px 15px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ==============================
+   ADD NEW STAFF MODAL
+============================== */
+
+/* Modal Overlay */
+
+.staff-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.staff-modal-overlay[hidden] {
+    display: none;
+}
+
+/* Modal Container */
+
+.staff-modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    color: #102033;
+}
+
+/* ==============================
+   MODAL HEADER
+============================== */
+
+.staff-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 30px;
+    background-color: #edf2fc;
+}
+
+.modal-header-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    background-color: #006b50;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.modal-header-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+.modal-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.modal-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.modal-title-row h2 {
+
+    color: #102033;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.credential-label {
+    background-color: #d3e3fc;
+    color: #102033;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.modal-heading p {
+    font-size: 14px;
+    color: #40534c;
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
+/* Close Button */
+
+.modal-close {
+    align-self: flex-start;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    background-color: #e4edfc;
+    color: #40534c;
+    border: none;
+    border-radius: 9px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background-color: #d3e3fc;
+}
+
+/* ==============================
+   MODAL FORM BODY
+============================== */
+
+.staff-modal-body {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.staff-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.staff-form-group label {
+
+    color: #102033;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.staff-form-group label>span {
+    color: #b91c1c;
+}
+
+/* Label and Additional Information */
+
+.form-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.form-label-row small {
+    font-size: 12px;
+    color: #536078;
+    font-weight: 600;
+}
+
+.form-label-row .auto-generated {
+    background-color: #e4edfc;
+    color: #006b50;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+/* Two Column Form */
+
+.staff-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Input Fields */
+
+.modal-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    background-color: #edf2fc;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.modal-input-group:focus-within {
+    border-color: #10b981;
+}
+
+.modal-input-group input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #102033;
+    font-size: 13.5px;
+    font-weight: 400;
+}
+
+.modal-input-group input::placeholder {
+    color: #75837c;
+}
+
+.modal-input-group .input-icon {
+    font-size: 20px;
+    color: #40534c;
+    flex-shrink: 0;
+}
+
+/* Readonly Staff ID */
+
+.readonly-input {
+    background-color: #e4edfc;
+}
+
+.readonly-input input {
+    font-weight: 600;
+    cursor: not-allowed;
+}
+
+.readonly-input input::placeholder {
+    color: #102033;
+}
+
+/* ==============================
+   ROLE SELECTION CARDS
+============================== */
+
+.role-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.role-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.role-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.role-option-content {
+    height: 100%;
+    min-height: 115px;
+    padding: 20px;
+    border: 1px solid #f1f5f9;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    transition: 0.2s;
+}
+
+.role-option-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.role-option-heading h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #102033;
+    margin: 0;
+}
+
+.role-option-content p {
+    color: #40534c;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 10px 0 0;
+}
+
+.role-indicator {
+    width: 23px;
+    height: 23px;
+    min-width: 23px;
+    border-radius: 50%;
+    background-color: #e4edfc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Selected Role */
+
+.role-option input:checked+.role-option-content {
+    background-color: #edf2fc;
+    border-color: #edf2fc;
+}
+
+.role-option input:checked+.role-option-content .role-indicator {
+    background-color: #006b50;
+}
+
+.role-option input:checked+.role-option-content .role-indicator::after {
+    content: "✓";
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.role-option input:focus-visible+.role-option-content {
+    outline: 2px solid #10b981;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   PASSWORD TOGGLE
+============================== */
+
+.modal-password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #536078;
+    padding: 0;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.modal-password-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ==============================
+   SECURITY POLICY
+============================== */
+
+.security-policy {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: #e4edfc;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.security-policy-icon {
+    color: #006b50;
+    font-size: 20px;
+}
+
+.security-policy h4 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #102033;
+    margin: 0 0 5px;
+}
+
+.security-policy p {
+    color: #40534c;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Validation Error */
+
+#staffFormError {
+    color: #dc2626;
+    font-size: 13px;
+    margin: 0;
+}
+
+#staffFormError:empty {
+    display: none;
+}
+
+/* ==============================
+   MODAL FOOTER
+============================== */
+
+.staff-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    background-color: #edf2fc;
+    padding: 20px 30px;
+}
+
+.cancel-staff-btn {
+    background-color: #e4edfc;
+    color: #102033;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 24px;
+
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cancel-staff-btn:hover {
+    background-color: #d3e3fc;
+}
+
+.create-staff-btn {
+    background-color: #006b50;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 25px;
+
+
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.create-staff-btn:hover:not(:disabled) {
+    background-color: #00563f;
+}
+
+.create-staff-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==============================
+   MODAL DARK MODE
+============================== */
+
+body.dark-mode .staff-modal {
+    background-color: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode .staff-modal-header,
+body.dark-mode .staff-modal-footer {
+    background-color: #293548;
+}
+
+body.dark-mode .modal-title-row h2,
+body.dark-mode .staff-form-group label,
+body.dark-mode .role-option-heading h3,
+body.dark-mode .security-policy h4 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .modal-heading p,
+body.dark-mode .form-label-row small,
+body.dark-mode .role-option-content p,
+body.dark-mode .security-policy p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .modal-input-group,
+body.dark-mode .security-policy,
+body.dark-mode .readonly-input {
+    background-color: #334155;
+}
+
+body.dark-mode .modal-input-group input,
+body.dark-mode .readonly-input input::placeholder {
+    color: #f1f5f9;
+}
+
+body.dark-mode .modal-input-group input::placeholder,
+body.dark-mode .input-icon,
+body.dark-mode .modal-password-toggle {
+    color: #94a3b8;
+}
+
+body.dark-mode .role-option-content {
+    background-color: #1e293b;
+    border-color: #475569;
+}
+
+body.dark-mode .role-option input:checked+.role-option-content {
+    background-color: #334155;
+    border-color: #10b981;
+}
+
+body.dark-mode .cancel-staff-btn,
+body.dark-mode .modal-close {
+    background-color: #475569;
+    color: #f1f5f9;
+}
+
+body.dark-mode .form-label-row .auto-generated {
+    background-color: #064e3b;
+    color: #a7f3d0;
+}
+
+body.dark-mode .staff-form-group label>span,
+body.dark-mode #staffFormError {
+    color: #fca5a5;
+}
+
+/* ==============================
+   RESPONSIVE MODAL
+============================== */
+
+@media (max-width: 600px) {
+
+    .staff-modal-overlay {
+        padding: 10px;
+    }
+
+    .staff-modal-header {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .modal-title-row h2 {
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .modal-header-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+    }
+
+    .staff-modal-body {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .staff-form-row,
+    .role-options {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .staff-modal-footer {
+        padding: 15px 20px;
+    }
+
+    .cancel-staff-btn,
+    .create-staff-btn {
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+}
+
+/* ==============================
+   STAFF DOSSIER MODAL
+============================== */
+
+.dossier-modal {
+    width: 100%;
+    max-width: 540px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border: 1px solid #e1eafb;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ==============================
+   DOSSIER HEADER
+============================== */
+
+.dossier-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: #edf2fc;
+    padding: 20px 28px;
+    border-bottom: 1px solid #e1eafb;
+}
+
+.dossier-header-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    background-color: #e8faf3;
+    color: #059669;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dossier-header-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dossier-header h2 {
+    flex: 1;
+
+
+    color: #102033;
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* Close Button */
+
+.dossier-close {
+    background: none;
+    border: none;
+    color: #536078;
+    font-size: 32px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.dossier-close:hover {
+    color: #dc2626;
+}
+
+/* ==============================
+   DOSSIER BODY
+============================== */
+
+.dossier-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Staff Profile */
+
+.dossier-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dossier-avatar {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    border-radius: 50%;
+    background-color: #e8faf3;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+    font-size: 26px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05);
+}
+
+.dossier-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.dossier-profile-info h3 {
+
+    color: #102033;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* Role Badge */
+
+.dossier-role {
+    display: inline-block;
+    background-color: #a7f3d0;
+    color: #064e3b;
+    border: 1px solid #86d9bb;
+    border-radius: 25px;
+    padding: 5px 13px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Pharmacy Staff Role */
+
+.dossier-role.staff {
+    background-color: #e1eafb;
+    color: #536078;
+    border-color: #d3e3fc;
+}
+
+.dossier-avatar.staff {
+    background-color: #e1eafb;
+    color: #536078;
+    border-color: #d3e3fc;
+}
+
+/* ==============================
+   STAFF INFORMATION
+============================== */
+
+.dossier-information {
+    background-color: #edf2fc;
+    border: 1px solid #dfe9fc;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.dossier-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.dossier-info-row>span {
+    color: #536078;
+    font-size: 15px;
+}
+
+.dossier-info-row strong {
+    color: #102033;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Staff ID */
+
+.dossier-info-row .dossier-staff-id {
+    background-color: #ffffff;
+    border: 1px solid #d3e3fc;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-weight: 600;
+}
+
+/* Staff Status */
+
+.dossier-info-row .dossier-status {
+    color: #047857;
+    font-weight: 600;
+}
+
+.dossier-info-row .dossier-status.inactive {
+    color: #7c8598;
+}
+
+/* ==============================
+   DONE BUTTON
+============================== */
+
+.dossier-done-btn {
+    width: 100%;
+    background-color: #d9e1fa;
+    color: #102033;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+}
+
+.dossier-done-btn:hover {
+    background-color: #c8d5f5;
+}
+
+/* ==============================
+   DOSSIER DARK MODE
+============================== */
+
+body.dark-mode .dossier-modal {
+    background-color: #1e293b;
+    border-color: #475569;
+}
+
+body.dark-mode .dossier-header {
+    background-color: #293548;
+    border-color: #475569;
+}
+
+body.dark-mode .dossier-header h2,
+body.dark-mode .dossier-profile-info h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .dossier-close {
+    color: #cbd5e1;
+}
+
+body.dark-mode .dossier-information {
+    background-color: #334155;
+    border-color: #475569;
+}
+
+body.dark-mode .dossier-info-row>span {
+    color: #cbd5e1;
+}
+
+body.dark-mode .dossier-info-row strong {
+    color: #f1f5f9;
+}
+
+body.dark-mode .dossier-info-row .dossier-staff-id {
+    background-color: #1e293b;
+    border-color: #475569;
+}
+
+body.dark-mode .dossier-info-row .dossier-status {
+    color: #6ee7b7;
+}
+
+body.dark-mode .dossier-info-row .dossier-status.inactive {
+    color: #94a3b8;
+}
+
+body.dark-mode .dossier-done-btn {
+    background-color: #475569;
+    border-color: #64748b;
+    color: #ffffff;
+}
+
+body.dark-mode .dossier-done-btn:hover {
+    background-color: #64748b;
+}
+
+/* ==============================
+   RESPONSIVE DOSSIER
+============================== */
+
+@media (max-width: 600px) {
+
+    .dossier-header {
+        padding: 18px;
+    }
+
+    .dossier-body {
+        padding: 20px;
+        gap: 18px;
+    }
+
+    .dossier-avatar {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        font-size: 22px;
+    }
+
+    .dossier-profile-info h3 {
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .dossier-information {
+        padding: 15px;
+    }
+
+    .dossier-info-row>span,
+    .dossier-info-row strong {
+        font-size: 13px;
+    }
+}
+
+/* ============================== */
+/* EDIT STAFF MODAL */
+/* ============================== */
+
+.edit-staff-modal {
+    width: 900px;
+    max-width: 95%;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    color: #0f172a;
+}
+
+/* Modal Header */
+
+.edit-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 32px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.edit-header-icon {
+    width: 58px;
+    height: 58px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #059669;
+}
+
+.edit-header-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.edit-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.edit-title-group h2 {
+    margin: 0;
+
+
+    color: #0f172a;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.edit-id-badge {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-modal-close {
+    margin-left: auto;
+    align-self: flex-start;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.edit-modal-close:hover {
+    color: #dc2626;
+}
+
+/* Modal Body */
+
+.edit-modal-body {
+    padding: 30px 32px;
+}
+
+.edit-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.edit-section-heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.edit-section-heading h3 svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: #059669;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.edit-required-note {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Two Column Form */
+
+.edit-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.edit-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.edit-form-group label {
+
+    letter-spacing: 0.5px;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.edit-form-group label span {
+    color: #ef4444;
+}
+
+/* Input Wrapper */
+
+.edit-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 15px;
+    background: #eff3f8;
+    border: 1px solid #dbe3ee;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.edit-input-wrapper:focus-within {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.edit-input-wrapper>svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: #94a3b8;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.edit-input-icon {
+    color: #94a3b8;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.edit-input-wrapper input,
+.edit-input-wrapper select {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 400;
+}
+
+.edit-input-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+.edit-input-wrapper input[readonly] {
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.edit-input-wrapper select {
+    cursor: pointer;
+}
+
+.edit-section-divider {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 30px 0;
+}
+
+/* Reset Password Section */
+
+.edit-password-description {
+    margin: -5px 0 24px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.edit-form-group small {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #94a3b8;
+}
+
+/* Password Eye Icon */
+
+.edit-password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    color: #94a3b8;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.edit-password-toggle svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.edit-password-toggle:hover {
+    color: #059669;
+}
+
+/* Validation Messages */
+
+#editStaffError,
+#editPasswordMessage {
+    font-size: 13px;
+    color: #dc2626;
+    line-height: 1.5;
+    margin: 12px 0 0;
+}
+
+#editStaffError:empty,
+#editPasswordMessage:empty {
+    display: none;
+}
+
+/* Modal Footer */
+
+.edit-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 24px 32px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Cancel Button */
+
+.edit-cancel-btn {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 13px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-cancel-btn:hover {
+    background: #f1f5f9;
+}
+
+/* Save Changes Button */
+
+.edit-save-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #10b981;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 25px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-save-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.edit-save-btn:hover {
+    background: #059669;
+}
+
+/* ============================== */
+/* EDIT STAFF - DARK MODE */
+/* ============================== */
+
+body.dark-mode .edit-staff-modal {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .edit-modal-header,
+body.dark-mode .edit-modal-footer {
+    border-color: #334155;
+}
+
+body.dark-mode .edit-title-group h2,
+body.dark-mode .edit-section-heading h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .edit-header-icon {
+    background: #064e3b;
+    border-color: #047857;
+    color: #6ee7b7;
+}
+
+body.dark-mode .edit-id-badge {
+    background: #064e3b;
+    border-color: #047857;
+    color: #6ee7b7;
+}
+
+body.dark-mode .edit-form-group label {
+    color: #cbd5e1;
+}
+
+body.dark-mode .edit-input-wrapper {
+    background: #0f172a;
+    border-color: #475569;
+}
+
+body.dark-mode .edit-input-wrapper input,
+body.dark-mode .edit-input-wrapper select {
+    color: #f1f5f9;
+}
+
+body.dark-mode .edit-input-wrapper select option {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark-mode .edit-input-wrapper input[readonly] {
+    color: #94a3b8;
+}
+
+body.dark-mode .edit-section-divider {
+    border-color: #334155;
+}
+
+body.dark-mode .edit-password-description {
+    color: #94a3b8;
+}
+
+body.dark-mode .edit-cancel-btn {
+    background: #334155;
+    border-color: #475569;
+    color: #e2e8f0;
+}
+
+body.dark-mode .edit-cancel-btn:hover {
+    background: #475569;
+}
+
+body.dark-mode #editStaffError,
+body.dark-mode #editPasswordMessage {
+    color: #fca5a5;
+}
+
+/* ============================== */
+/* EDIT STAFF - RESPONSIVE */
+/* ============================== */
+
+@media (max-width: 768px) {
+
+    .edit-staff-modal {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .edit-modal-header {
+        padding: 20px;
+    }
+
+    .edit-title-group h2 {
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .edit-modal-body {
+        padding: 20px;
+    }
+
+    .edit-form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .edit-section-heading {
+        flex-wrap: wrap;
+    }
+
+    .edit-modal-footer {
+        padding: 20px;
+    }
+
+    .edit-cancel-btn,
+    .edit-save-btn {
+        flex: 1;
+    }
+}
+
+/* STAFF TABLE PAGINATION */
+/* ============================== */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination button {
+    padding: 8px 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #475569;
+    font-family: inherit;
+
+
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+/* Disabled Previous / Next Button */
+
+.pagination button:disabled {
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Page Numbers */
+
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-numbers button,
+.page-numbers span {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* Current Page */
+
+.page-numbers button.active,
+.page-numbers button.active:hover,
+.page-numbers span {
+    background: #059669;
+    border: 1px solid #059669;
+    color: #ffffff;
+}
+
+/* ============================== */
+/* PAGINATION - DARK MODE */
+/* ============================== */
+
+body.dark-mode .pagination button {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+body.dark-mode .pagination button:hover:not(:disabled) {
+    background: #334155;
+}
+
+body.dark-mode .pagination button:disabled {
+    background: #0f172a;
+    color: #64748b;
+}
+
+body.dark-mode .page-numbers button.active,
+body.dark-mode .page-numbers button.active:hover,
+body.dark-mode .page-numbers span {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+}
+
+/* ============================== */
+/* PAGINATION - RESPONSIVE */
+/* ============================== */
+
+@media (max-width: 768px) {
+
+    .staff-table-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        text-align: center;
+        font-size: 12.5px;
+        font-weight: 400;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .page-numbers {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+/* ==============================
+   NEW DELETE ACCOUNT DESIGN
+============================== */
+
+.delete-staff-modal {
+    position: relative;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+    width: 540px;
+    max-width: 95%;
+    max-height: 90vh;
+    padding: 30px 32px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    text-align: center;
+}
+
+/* Title */
+
+#deleteStaffTitle {
+    margin: 0 0 14px;
+    font-size: 27px;
+    font-weight: 700;
+    color: #102033;
+}
+
+/* Description */
+
+.delete-description {
+    margin: 0 0 28px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #102033;
+}
+
+/* Staff Information Card */
+
+.delete-staff-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 18px;
+    background: #edf2fc;
+    border: 1px solid #dfe9fc;
+    border-radius: 15px;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+/* Staff Avatar */
+
+.delete-staff-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: #dbe7ff;
+    color: #102033;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Staff Name and Username */
+
+.delete-staff-details {
+    flex: 1;
+    min-width: 0;
+    padding-top: 4px;
+}
+
+.delete-staff-details h3 {
+    margin: 0 0 10px;
+
+
+    color: #102033;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.delete-staff-details p {
+    margin: 0;
+
+
+    color: #102033;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* Staff ID Badge */
+
+.delete-staff-id {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #d3e3fc;
+    border-radius: 5px;
+    padding: 5px 10px;
+    margin-top: 5px;
+    color: #102033;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Footer Buttons */
+
+.delete-modal-footer {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+}
+
+/* Cancel Button */
+
+.delete-cancel-btn {
+    flex: 1;
+    padding: 16px;
+    background: #dcdde4;
+    border: 1px solid #cbd5d1;
+    border-radius: 15px;
+    color: #102033;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-cancel-btn:hover {
+    background: #cbd0d9;
+}
+
+/* Delete Button */
+
+.delete-confirm-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    padding: 16px;
+    background: #ef5355;
+    border: 1px solid #e58b8b;
+    border-radius: 15px;
+    color: #102033;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-confirm-btn:hover {
+    background: #e54446;
+}
+
+/* ==============================
+   DELETE ACCOUNT - DARK MODE
+============================== */
+
+body.dark-mode .delete-staff-modal {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode #deleteStaffTitle,
+body.dark-mode .delete-description,
+body.dark-mode .delete-staff-details h3,
+body.dark-mode .delete-staff-details p {
+    color: #f1f5f9;
+}
+
+body.dark-mode .delete-staff-info {
+    background: #334155;
+    border-color: #475569;
+}
+
+body.dark-mode .delete-staff-avatar {
+    background: #475569;
+    color: #f1f5f9;
+}
+
+body.dark-mode .delete-staff-id {
+    background: #1e293b;
+    border-color: #64748b;
+    color: #f1f5f9;
+}
+
+body.dark-mode .delete-cancel-btn {
+    background: #475569;
+    border-color: #64748b;
+    color: #ffffff;
+}
+
+body.dark-mode .delete-cancel-btn:hover {
+    background: #64748b;
+}
+
+body.dark-mode .delete-confirm-btn {
+    background: #ef5355;
+    color: #102033;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 480px) {
+
+    .delete-staff-modal {
+        padding: 24px 18px;
+    }
+
+    #deleteStaffTitle {
+        font-size: 19px;
+        font-weight: 700;
+    }
+
+    .delete-description {
+        font-size: 13.5px;
+        font-weight: 400;
+    }
+
+    .delete-staff-info {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .delete-staff-id {
+        margin-left: 56px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .delete-modal-footer {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .delete-cancel-btn,
+    .delete-confirm-btn {
+        width: auto;
+        padding: 13px;
+        font-size: 14px;
+    }
+}
+
+.staff-page-heading h1,
+.staff-page-heading h2 {
+    font-size: 30px !important;
+    font-weight: 700;
+}
+
+/* ==============================
+   STAFF PAGE BACKGROUND
+================================= */
+
+.main-content {
+    background-color: #f4f7fa;
+    min-height: 100vh;
+}
+
+/* ==============================
+   DARK MODE BACKGROUND
+================================= */
+
+body.dark-mode {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-mode .main-content {
+    background-color: #0f172a;
+}
+
+body.dark-mode .staff-page-heading h1,
+body.dark-mode .staff-page-heading h2 {
+    color: #f8fafc;
+}
+
+/* STAFF ID FONT COLOURS */
+
+.staff-id.admin {
+    color: #047857;
+}
+
+.staff-id.staff {
+    color: #475569;
+}
+
+.staff-id.inactive {
+    color: #9ca3af;
+}
+
+/* DARK MODE */
+
+body.dark-mode .staff-id.admin {
+    color: #6ee7b7;
+}
+
+body.dark-mode .staff-id.staff {
+    color: #cbd5e1;
+}
+
+body.dark-mode .staff-id.inactive {
+    color: #64748b;
+}
+
+/* ROLE AUTHORIZATION ICON */
+
+.role-badge svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke-width: 2;
+}
+
+.role-badge.admin svg {
+    color: #047857;
+}
+
+.role-badge.staff svg {
+    color: #475569;
+}
+
+/* DARK MODE */
+
+body.dark-mode .role-badge.admin svg {
+    color: #6ee7b7;
+}
+
+body.dark-mode .role-badge.staff svg {
+    color: #cbd5e1;
+}
+
+/* CREATED ON DATE & TIME */
+
+.staff-created {
+    text-align: center;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.staff-created span {
+    display: block;
+    white-space: nowrap;
+}
+
+.staff-created.inactive {
+    color: #94a3b8;
+}
+
+/* DARK MODE */
+
+body.dark-mode .staff-created {
+    color: #cbd5e1;
+}
+
+body.dark-mode .staff-created.inactive {
+    color: #94a3b8;
+}
+
+/* ALIGN CREATED ON COLUMN */
+
+.staff-table th:nth-child(6),
+.staff-table td:nth-child(6) {
+    text-align: center;
+    vertical-align: middle;
+}
+/* ALIGN ACTIONS COLUMN */
+
+.staff-table th:nth-child(7),
+.staff-table td:nth-child(7) {
+    text-align: center;
+    vertical-align: middle;
+}
