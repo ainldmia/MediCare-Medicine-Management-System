@@ -1,146 +1,31 @@
 <?php
+
 // ==========================================
-// FRONTEND SAMPLE DATA ONLY
-// No database connection required
+// RECEIPT MANAGEMENT - DATABASE BACKEND
 // ==========================================
 
-$transactions = [
-    [
-        'receipt_number' => 'RCP001',
-        'date' => '2026-12-08 09:15:00',
-        'customer_name' => 'Nur Aisyah',
-        'phone' => '012-3456789',
-        'customer_type' => 'Member',
-        'pricing_type' => 'Member',
-        'payment_method' => 'Cash',
-        'subtotal' => 50.00,
-        'discount' => 2.50,
-        'tax' => 2.85,
-        'total' => 50.35,
-        'cash' => 60.00,
-        'change' => 9.65,
-        'staff' => 'Siti Aminah',
-        'items' => [
-            ['name' => 'Paracetamol', 'dosage' => '500 mg', 'qty' => 2, 'price' => 14.50, 'subtotal' => 29.00],
-            ['name' => 'Cetirizine', 'dosage' => '10 mg', 'qty' => 1, 'price' => 16.50, 'subtotal' => 16.50]
-        ]
-    ],
-    [
-        'receipt_number' => 'RCP002',
-        'date' => '2026-12-08 10:30:00',
-        'customer_name' => 'Walk-in Customer',
-        'phone' => '-',
-        'customer_type' => 'Walk-in',
-        'pricing_type' => 'Normal',
-        'payment_method' => 'DuitNow QR',
-        'subtotal' => 42.00,
-        'discount' => 0.00,
-        'tax' => 2.52,
-        'total' => 44.52,
-        'cash' => 44.52,
-        'change' => 0.00,
-        'staff' => 'Siti Aminah',
-        'items' => [
-            ['name' => 'Gaviscon Double Action', 'dosage' => '500 mg + 213 mg', 'qty' => 2, 'price' => 21.00, 'subtotal' => 42.00]
-        ]
-    ],
-    [
-        'receipt_number' => 'RCP003',
-        'date' => '2026-12-08 11:45:00',
-        'customer_name' => 'Ahmad Firdaus',
-        'phone' => '0139876543',
-        'customer_type' => 'Staff',
-        'pricing_type' => 'Staff',
-        'payment_method' => 'Card',
-        'subtotal' => 100.00,
-        'discount' => 10.00,
-        'tax' => 5.40,
-        'total' => 95.40,
-        'cash' => 100.00,
-        'change' => 4.60,
-        'staff' => 'Siti Aminah',
-        'items' => [
-            ['name' => 'Amoxicillin', 'dosage' => '500 mg', 'qty' => 5, 'price' => 12.00, 'subtotal' => 60.00],
-            ['name' => 'Cetirizine', 'dosage' => '10 mg', 'qty' => 2, 'price' => 16.50, 'subtotal' => 33.00]
-        ]
-    ],
-    [
-        'receipt_number' => 'RCP004',
-        'date' => '2026-12-08 13:20:00',
-        'customer_name' => 'Siti Nurhaliza',
-        'phone' => '0145678912',
-        'customer_type' => 'Member',
-        'pricing_type' => 'Member',
-        'payment_method' => 'Cash',
-        'subtotal' => 30.00,
-        'discount' => 1.50,
-        'tax' => 1.71,
-        'total' => 30.21,
-        'cash' => 50.00,
-        'change' => 19.79,
-        'staff' => 'Siti Aminah',
-        'items' => [
-            ['name' => 'Omeprazole', 'dosage' => '20 mg', 'qty' => 2, 'price' => 15.00, 'subtotal' => 30.00]
-        ]
-    ]
-];
-// AUTOMATIC RECEIPT CALCULATION
+session_start();
 
-foreach ($transactions as &$t) {
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/auth/session-check.php';
 
-    $subtotal = 0;
-
-    foreach ($t['items'] as &$item) {
-        $item['subtotal'] = round(
-            $item['qty'] * $item['price'],
-            2
-        );
-
-        $subtotal += $item['subtotal'];
-    }
-
-    unset($item);
-
-    $discountRate = 0;
-
-    if ($t['pricing_type'] === 'Member') {
-        $discountRate = 0.05;
-    } elseif ($t['pricing_type'] === 'Staff') {
-        $discountRate = 0.10;
-    }
-
-    $t['subtotal'] = round($subtotal, 2);
-
-    $t['discount'] = round(
-        $subtotal * $discountRate,
-        2
-    );
-
-    $t['tax'] = 0.00;
-
-    $t['total'] = round(
-        $t['subtotal'] - $t['discount'] + $t['tax'],
-        2
-    );
-
-    if ($t['payment_method'] === 'Cash') {
-
-        $t['change'] = round(
-            $t['cash'] - $t['total'],
-            2
-        );
-    } else {
-
-        $t['cash'] = $t['total'];
-        $t['change'] = 0.00;
-    }
+// Validate staff session
+if (!validateStaffSession($conn)) {
+    header("Location: index.php");
+    exit;
 }
 
-unset($t);
+// ==========================================
+// HELPER FUNCTIONS
+// ==========================================
 
 function e($value)
 {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars(
+        (string)($value ?? ''),
+        ENT_QUOTES,
+        'UTF-8'
+    );
 }
 
 function money($amount)
@@ -148,8 +33,181 @@ function money($amount)
     return 'RM ' . number_format((float)$amount, 2);
 }
 
+// ==========================================
+// GET RECEIPT AND TRANSACTION RECORDS
+// ==========================================
+
+$sql = "
+    SELECT
+        r.receipt_id,
+        r.receipt_number,
+        r.generate_date,
+
+        st.transaction_id,
+        st.transaction_date,
+        st.customer_type,
+        st.pricing_type,
+        st.subtotal,
+        st.discount_amount,
+        st.tax_amount,
+        st.rounding_amount,
+        st.total_amount,
+        st.payment_method,
+        st.cash_tendered,
+        st.change_amount,
+
+        COALESCE(c.full_name, 'Walk-in Customer') AS customer_name,
+        COALESCE(c.phone_number, '-') AS phone,
+
+        COALESCE(s.full_name, '-') AS staff_name
+
+    FROM receipt r
+
+    INNER JOIN sales_transactions st
+        ON r.transaction_id = st.transaction_id
+
+    LEFT JOIN customer c
+        ON st.customer_id = c.customer_id
+
+    LEFT JOIN staff s
+        ON st.staff_id = s.staff_id
+
+    ORDER BY st.transaction_date DESC
+";
+
+$result = $conn->query($sql);
+
+if (!$result) {
+    die("Receipt query failed: " . e($conn->error));
+}
+
+$transactions = [];
+
+// ==========================================
+// STORE TRANSACTION INFORMATION
+// ==========================================
+
+while ($row = $result->fetch_assoc()) {
+
+    $transactionId = $row['transaction_id'];
+
+    $transactions[$transactionId] = [
+
+        'transaction_id' => $transactionId,
+
+        'receipt_id' => $row['receipt_id'],
+
+        'receipt_number' => $row['receipt_number'],
+
+        'generate_date' => $row['generate_date'],
+
+        'date' => $row['transaction_date'],
+
+        'customer_name' => $row['customer_name'],
+
+        'phone' => $row['phone'],
+
+        'customer_type' => $row['customer_type'],
+
+        'pricing_type' => $row['pricing_type'],
+
+        'payment_method' => $row['payment_method'],
+
+        'subtotal' => (float)$row['subtotal'],
+
+        'discount' => (float)$row['discount_amount'],
+
+        'tax' => (float)$row['tax_amount'],
+
+        'rounding' => (float)$row['rounding_amount'],
+
+        'total' => (float)$row['total_amount'],
+
+        'cash' => (float)$row['cash_tendered'],
+
+        'change' => (float)$row['change_amount'],
+
+        'staff' => $row['staff_name'],
+
+        'items' => []
+    ];
+}
+
+// ==========================================
+// GET MEDICINE ITEMS
+// SALES_TRANSACTION_RECORDS
+// -> MEDICINE_BATCH
+// -> MEDICINE
+// ==========================================
+
+$detailSQL = "
+
+    SELECT
+        str.transaction_id,
+        str.quantity,
+        str.unit_price,
+        str.discount_amount,
+        str.subtotal,
+
+        m.medicine_name,
+        m.dosage
+
+    FROM sales_transaction_records str
+
+    INNER JOIN medicine_batch mb
+        ON str.batch_id = mb.batch_id
+
+    INNER JOIN medicine m
+        ON mb.medicine_id = m.medicine_id
+
+    ORDER BY str.transaction_detail_id ASC
+
+";
+
+$detailResult = $conn->query($detailSQL);
+
+if (!$detailResult) {
+    die("Medicine detail query failed: " . e($conn->error));
+}
+
+// ==========================================
+// ATTACH MEDICINE ITEMS TO TRANSACTIONS
+// ==========================================
+
+while ($item = $detailResult->fetch_assoc()) {
+
+    $transactionId = $item['transaction_id'];
+
+    if (isset($transactions[$transactionId])) {
+
+        $transactions[$transactionId]['items'][] = [
+
+            'name' => $item['medicine_name'],
+
+            'dosage' => $item['dosage'],
+
+            'qty' => (int)$item['quantity'],
+
+            'price' => (float)$item['unit_price'],
+
+            'discount' => (float)$item['discount_amount'],
+
+            'subtotal' => (float)$item['subtotal']
+
+        ];
+    }
+}
+
+// ==========================================
+// FINAL TRANSACTION DATA
+// ==========================================
+
+$transactions = array_values($transactions);
+
 $totalRecords = count($transactions);
+
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -186,11 +244,18 @@ $totalRecords = count($transactions);
 
             <div class="user-profile">
                 <div class="user-info">
-                    <div class="user-name">Siti Aminah</div>
-                    <div class="user-role">Pharmacy Admin</div>
+                    <div class="user-name">
+                         <?= e($_SESSION['full_name'] ?? 'Staff') ?>
+                    </div>
+
+                    <div class="user-role">
+                        <?= e($_SESSION['role'] ?? 'Staff') ?>
+                    </div>
                 </div>
 
-                <div class="avatar avatar-initials">SA</div>
+                <div class="avatar avatar-initials">
+                    <?= e(strtoupper(substr($_SESSION['full_name'] ?? 'S', 0, 2))) ?>
+                </div>
             </div>
 
         </header>
@@ -296,11 +361,19 @@ $totalRecords = count($transactions);
                                 </div>
 
                                 <span class="transaction-tag <?= $t['pricing_type'] === 'Staff'
-                                                                    ? 'staff-tag'
-                                                                    : ($t['customer_type'] === 'Member'
-                                                                        ? 'member-tag'
-                                                                        : 'walkin-tag') ?>">
-                                    <?= e($t['pricing_type'] === 'Staff' ? 'Staff -10%' : ($t['customer_type'] === 'Member' ? 'Member -5%' : 'Walk-in')) ?>
+                                  ? 'staff-tag'
+                                  : ($t['customer_type'] === 'Member'
+                                      ? 'member-tag'
+                                      : 'walkin-tag') ?>">
+
+                                  <?= e(
+                                      $t['pricing_type'] === 'Staff'
+                                          ? 'Staff -10%'
+                                          : ($t['customer_type'] === 'Member'
+                                              ? 'Member -5%'
+                                              : 'Walk-in')
+                                  ) ?>
+
                                 </span>
 
                                 <div class="transaction-customer">
@@ -354,7 +427,7 @@ $totalRecords = count($transactions);
                     <div class="pagination">
 
                         <span id="paginationInfo">
-                            Showing 1-4 of 4 records
+                            Showing 0-0 of 0 records
                         </span>
 
                         <div>
@@ -508,16 +581,17 @@ $totalRecords = count($transactions);
 
                                 <div class="discount-row">
                                     <span>
-                                        <?php if ($t['pricing_type'] === 'Member'): ?>
-                                            Member Discount (5%):
+                                        <?php if ($t['pricing_type'] === 'Customer Membership'): ?>
+                                            Member Discount:
                                         <?php elseif ($t['pricing_type'] === 'Staff'): ?>
-                                            Staff Discount (10%):
+                                            Staff Discount:
                                         <?php else: ?>
-                                            Discount (0%):
+                                            Discount:
                                         <?php endif; ?>
                                     </span>
 
                                     <strong>-<?= money($t['discount']) ?></strong>
+
                                 </div>
 
                                 <div>
@@ -527,7 +601,7 @@ $totalRecords = count($transactions);
 
                                 <div class="rounding-row">
                                     <span>Rounding Adjustment:</span>
-                                    <strong>RM 0.00</strong>
+                                    <strong><?= money($t['rounding']) ?></strong>
                                 </div>
 
                                 <div class="total-amount">
