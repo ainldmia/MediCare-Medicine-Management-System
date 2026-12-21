@@ -1,5 +1,6 @@
 # Environment variables
 .env
+.env.local
 
 # Dependencies
 vendor/
@@ -13,5 +14,8 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local database configuration
-/config/database.php
+# Log files
+*.log
+
+# Private database configuration
+/config/database.local.php
