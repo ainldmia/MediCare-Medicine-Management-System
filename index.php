@@ -1,3 +1,10 @@
+<?php
+session_start();
+
+$loginError = $_SESSION['login_error'] ?? false;
+unset($_SESSION['login_error']);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -44,20 +51,24 @@
             </div>
 
             <!-- Error Message -->
-            <div class="error-message" role="alert">
-                <i data-lucide="alert-circle"></i>
+            <?php if ($loginError): ?>
 
-                <span>
-                    Invalid username or password. Please re-enter
-                    your clinical credentials.
-                </span>
+                <div class="error-message show" role="alert">
+                    <i data-lucide="alert-circle"></i>
 
-                <button type="button" class="close-error"
-                    aria-label="Dismiss error"
-                    onclick="this.parentElement.style.display='none'">
-                    <i data-lucide="x"></i>
-                </button>
-            </div>
+                    <span>
+                        Invalid username or password. Please re-enter
+                        your clinical credentials.
+                    </span>
+
+                    <button type="button" class="close-error"
+                        aria-label="Dismiss error"
+                        onclick="this.parentElement.style.display='none'">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+            <?php endif; ?>
 
             <!-- Login Form -->
             <form action="auth/login-process.php" method="POST">
