@@ -286,3 +286,46 @@ body.dark-mode .sidebar .footer-btn.sign-out {
         margin-left: 75px;
     }
 }
+
+/* ==============================
+   RESTRICTED NAVIGATION MENU
+   ============================== */
+
+.sidebar .nav-item.restricted {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sidebar .nav-item.restricted .restricted-link {
+    cursor: not-allowed;
+    background: transparent;
+    text-decoration: none;
+}
+
+.sidebar .nav-item.restricted:hover,
+.sidebar .nav-item.restricted .restricted-link:hover {
+    background: transparent;
+    cursor: not-allowed;
+}
+
+.sidebar .nav-item.restricted .restricted-lock {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+/* ==============================
+   LOGOUT FORM
+   ============================== */
+
+.sidebar-footer .logout-form {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-footer .logout-form .sign-out {
+    width: 100%;
+}
