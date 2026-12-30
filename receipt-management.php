@@ -15,11 +15,27 @@ if (!validateStaffSession($conn)) {
     exit;
 }
 
+header('Cache-Control: private, no-store');
+
+// Shared issuer details for the preview and the PDF.
+$pharmacyName = 'Sevens Care Pharmacy';
+$pharmacyAddress = 'No 2, Jalan Pkcak 2 75450 Ayer Keroh Melaka';
+$pharmacyPhone = '06-2347777';
+
+$staffInitials = '';
+$words = preg_split('/\s+/u', trim($_SESSION['full_name'] ?? ''), 3, PREG_SPLIT_NO_EMPTY);
+foreach (array_slice($words ?: [], 0, 2) as $word) {
+    if (preg_match('/^./u', $word, $match)) {
+        $staffInitials .= $match[0];
+    }
+}
+$staffInitials = strtoupper($staffInitials ?: 'S');
 // ==========================================
 // HELPER FUNCTIONS
 // ==========================================
 
-function e($value)
+/** @param mixed $value */
+function e($value): string
 {
     return htmlspecialchars(
         (string)($value ?? ''),
@@ -28,11 +44,26 @@ function e($value)
     );
 }
 
-function money($amount)
+/** @param float|int|string $amount */
+function money($amount): string
 {
     return 'RM ' . number_format((float)$amount, 2);
 }
 
+function receiptQuery(mysqli $conn, string $sql)
+{
+    try {
+        $result = $conn->query($sql);
+        if ($result !== false) {
+            return $result;
+        }
+        error_log('Receipt query failed: ' . $conn->error);
+    } catch (mysqli_sql_exception $error) {
+        error_log('Receipt query failed: ' . $error->getMessage());
+    }
+    http_response_code(500);
+    exit('Unable to load receipts. Please contact your system administrator.');
+}
 // ==========================================
 // GET RECEIPT AND TRANSACTION RECORDS
 // ==========================================
@@ -47,6 +78,7 @@ $sql = "
         st.transaction_date,
         st.customer_type,
         st.pricing_type,
+        st.applied_discount_rate,
         st.subtotal,
         st.discount_amount,
         st.tax_amount,
@@ -56,7 +88,7 @@ $sql = "
         st.cash_tendered,
         st.change_amount,
 
-        COALESCE(c.full_name, 'Walk-in Customer') AS customer_name,
+        COALESCE(c.full_name, CASE WHEN st.pricing_type = 'Staff' THEN 'Staff Customer' ELSE 'Walk-in Customer' END) AS customer_name,
         COALESCE(c.phone_number, '-') AS phone,
 
         COALESCE(s.full_name, '-') AS staff_name
@@ -72,14 +104,10 @@ $sql = "
     LEFT JOIN staff s
         ON st.staff_id = s.staff_id
 
-    ORDER BY st.transaction_date DESC
+    ORDER BY st.transaction_date DESC, st.transaction_id DESC
 ";
 
-$result = $conn->query($sql);
-
-if (!$result) {
-    die("Receipt query failed: " . e($conn->error));
-}
+$result = receiptQuery($conn, $sql);
 
 $transactions = [];
 
@@ -91,6 +119,26 @@ while ($row = $result->fetch_assoc()) {
 
     $transactionId = $row['transaction_id'];
 
+    // Staff purchases can have customer_type Walk-in. Count each bill once.
+    $category = 'walkin';
+    if ($row['pricing_type'] === 'Staff') {
+        $category = 'staff';
+    } elseif ($row['pricing_type'] === 'Customer Membership' || $row['customer_type'] === 'Member') {
+        $category = 'member';
+    }
+    $label = ['staff' => 'Staff', 'member' => 'Member', 'walkin' => 'Walk-in'][$category];
+
+    // Old receipts may have no recorded rate. Never substitute today's settings.
+    $rate = $row['applied_discount_rate'];
+    $rateText = $rate === null ? '' : rtrim(rtrim(number_format((float)$rate, 2, '.', ''), '0'), '.') . '%';
+    $tag = $label;
+    if ($rateText !== '' && $category !== 'walkin') {
+        $tag .= ((float)$rate > 0 ? ' -' : ' ') . $rateText;
+    }
+    $discountLabel = ($category === 'walkin' ? '' : $label . ' ') . 'Discount';
+    if ($rateText !== '') {
+        $discountLabel .= ' (' . $rateText . ')';
+    }
     $transactions[$transactionId] = [
 
         'transaction_id' => $transactionId,
@@ -107,9 +155,10 @@ while ($row = $result->fetch_assoc()) {
 
         'phone' => $row['phone'],
 
-        'customer_type' => $row['customer_type'],
-
-        'pricing_type' => $row['pricing_type'],
+        'category' => $category,
+        'label' => $label,
+        'tag' => $tag,
+        'discount_label' => $discountLabel,
 
         'payment_method' => $row['payment_method'],
 
@@ -164,11 +213,7 @@ $detailSQL = "
 
 ";
 
-$detailResult = $conn->query($detailSQL);
-
-if (!$detailResult) {
-    die("Medicine detail query failed: " . e($conn->error));
-}
+$detailResult = receiptQuery($conn, $detailSQL);
 
 // ==========================================
 // ATTACH MEDICINE ITEMS TO TRANSACTIONS
@@ -202,7 +247,11 @@ while ($item = $detailResult->fetch_assoc()) {
 // FINAL TRANSACTION DATA
 // ==========================================
 
-$transactions = array_values($transactions);
+foreach ($transactions as $id => $transaction) {
+    $units = array_sum(array_column($transaction['items'], 'qty'));
+    $transactions[$id]['item_count'] = $units . ($units === 1 ? ' item' : ' items');
+}
+unset($transaction);
 
 $totalRecords = count($transactions);
 
@@ -245,7 +294,7 @@ $totalRecords = count($transactions);
             <div class="user-profile">
                 <div class="user-info">
                     <div class="user-name">
-                         <?= e($_SESSION['full_name'] ?? 'Staff') ?>
+                        <?= e($_SESSION['full_name'] ?? 'Staff') ?>
                     </div>
 
                     <div class="user-role">
@@ -254,7 +303,7 @@ $totalRecords = count($transactions);
                 </div>
 
                 <div class="avatar avatar-initials">
-                    <?= e(strtoupper(substr($_SESSION['full_name'] ?? 'S', 0, 2))) ?>
+                    <?= e($staffInitials) ?>
                 </div>
             </div>
 
@@ -271,7 +320,7 @@ $totalRecords = count($transactions);
 
                 <h1>Receipt Audit &amp; Documentation</h1>
 
-                <button class="download-button" onclick="downloadReceipt()">
+                <button class="download-button" type="button" disabled>
                     <i data-lucide="file-down"></i>
                     Download PDF
                 </button>
@@ -340,15 +389,15 @@ $totalRecords = count($transactions);
                     <!-- TRANSACTION LIST -->
                     <div class="transaction-list" id="transactionList">
 
-                        <?php foreach ($transactions as $index => $t): ?>
+                        <?php foreach ($transactions as $t): ?>
 
                             <a href="#"
-                                class="transaction-item <?= $index === 0 ? 'selected' : '' ?>"
+                                class="transaction-item"
+                                data-transaction-id="<?= (int)$t['transaction_id'] ?>"
                                 data-receipt="<?= e($t['receipt_number']) ?>"
                                 data-date="<?= date('Y-m-d', strtotime($t['date'])) ?>"
                                 data-customer="<?= e(strtolower($t['customer_name'])) ?>"
-                                data-category="<?= e(strtolower($t['customer_type'])) ?>"
-                                data-pricing="<?= e(strtolower($t['pricing_type'])) ?>">
+                                data-category="<?= e($t['category']) ?>">
 
                                 <div class="transaction-top">
 
@@ -360,19 +409,8 @@ $totalRecords = count($transactions);
 
                                 </div>
 
-                                <span class="transaction-tag <?= $t['pricing_type'] === 'Staff'
-                                  ? 'staff-tag'
-                                  : ($t['customer_type'] === 'Member'
-                                      ? 'member-tag'
-                                      : 'walkin-tag') ?>">
-
-                                  <?= e(
-                                      $t['pricing_type'] === 'Staff'
-                                          ? 'Staff -10%'
-                                          : ($t['customer_type'] === 'Member'
-                                              ? 'Member -5%'
-                                              : 'Walk-in')
-                                  ) ?>
+                                <span class="transaction-tag <?= e($t['category']) ?>-tag">
+                                    <?= e($t['tag']) ?>
 
                                 </span>
 
@@ -407,7 +445,7 @@ $totalRecords = count($transactions);
                                     </span>
 
                                     <small>
-                                        <?= array_sum(array_column($t['items'], 'qty')) ?> items
+                                        <?= e($t['item_count']) ?>
                                     </small>
 
                                 </div>
@@ -451,15 +489,15 @@ $totalRecords = count($transactions);
                 <!-- RIGHT: RECEIPT PREVIEW -->
                 <section class="receipt-preview">
 
-                    <?php foreach ($transactions as $index => $t): ?>
+                    <?php foreach ($transactions as $t): ?>
 
                         <div class="official-receipt receipt-document"
                             id="receipt-<?= e($t['receipt_number']) ?>"
-                            style="<?= $index === 0 ? '' : 'display:none;' ?>">
+                            style="display:none;">
 
                             <div class="fiscal-header">
                                 <strong>OFFICIAL FISCAL RECEIPT</strong>
-                                <strong>SEVENS CARE PHARMACY</strong>
+                                <strong><?= e(strtoupper($pharmacyName)) ?></strong>
                             </div>
 
                             <!-- PHARMACY DETAILS -->
@@ -469,10 +507,9 @@ $totalRecords = count($transactions);
                                     <i data-lucide="shopping-basket"></i>
                                 </div>
 
-                                <h2>SEVENS CARE PHARMACY SDN BHD</h2>
-
-                                <p>No 2, Jalan Pkcak 2 75450 Ayer Keroh Melaka</p>
-                                <p>Tel: 06-2347777</p>
+                                <h2><?= e(strtoupper($pharmacyName)) ?> SDN BHD</h2>
+                                <p><?= e($pharmacyAddress) ?></p>
+                                <p>Tel: <?= e($pharmacyPhone) ?></p>
 
                                 <div class="pharmacist-label">
                                     <i data-lucide="shield-check"></i>
@@ -498,8 +535,8 @@ $totalRecords = count($transactions);
                                     </p>
 
                                     <p>
-                                        Counter:
-                                        <strong><?= e($t['staff']) ?></strong>
+                                        Transaction ID:
+                                        <strong><?= (int)$t['transaction_id'] ?></strong>
                                     </p>
 
                                 </div>
@@ -518,8 +555,8 @@ $totalRecords = count($transactions);
 
                                     <p>
                                         Category:
-                                        <span class="category-badge <?= $t['customer_type'] === 'Member' ? 'category-member' : ($t['customer_type'] === 'Staff' ? 'category-staff' : 'category-walkin') ?>">
-                                            <?= e($t['customer_type']) ?>
+                                        <span class="category-badge category-<?= e($t['category']) ?>">
+                                            <?= e($t['label']) ?>
                                         </span>
                                     </p>
 
@@ -574,23 +611,15 @@ $totalRecords = count($transactions);
 
                                 <div>
                                     <span>
-                                        Subtotal (<?= array_sum(array_column($t['items'], 'qty')) ?> items):
+                                        Subtotal (<?= e($t['item_count']) ?>):
                                     </span>
                                     <strong><?= money($t['subtotal']) ?></strong>
                                 </div>
 
                                 <div class="discount-row">
-                                    <span>
-                                        <?php if ($t['pricing_type'] === 'Customer Membership'): ?>
-                                            Member Discount:
-                                        <?php elseif ($t['pricing_type'] === 'Staff'): ?>
-                                            Staff Discount:
-                                        <?php else: ?>
-                                            Discount:
-                                        <?php endif; ?>
-                                    </span>
+                                    <span><?= e($t['discount_label']) ?>:</span>
 
-                                    <strong>-<?= money($t['discount']) ?></strong>
+                                    <strong><?= $t['discount'] > 0 ? '-' : '' ?><?= money($t['discount']) ?></strong>
 
                                 </div>
 
@@ -637,7 +666,7 @@ $totalRecords = count($transactions);
                             <!-- BARCODE -->
                             <div class="barcode-area">
 
-                                <div class="barcode"></div>
+                                <canvas class="barcode" style="background:white;display:none" aria-label="Receipt barcode"></canvas>
 
                                 <p>*<?= e($t['receipt_number']) ?>-MY*</p>
 
@@ -646,7 +675,7 @@ $totalRecords = count($transactions);
                             <!-- FOOTER -->
                             <div class="receipt-footer">
 
-                                <h3>Thank you for choosing Sevens Care Pharmacy.</h3>
+                                <h3>Thank you for choosing <?= e($pharmacyName) ?>.</h3>
 
                                 <p>
                                     Please keep this receipt for prescription verification
@@ -677,7 +706,7 @@ $totalRecords = count($transactions);
 
     <!-- SCRIPTS -->
     <script src="js/sidebar.js"></script>
-    <script src="js/receipt-management.js"></script>
+    <script src="js/receipt-management.js?v=6"></script>
 
 
 
