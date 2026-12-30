@@ -1,0 +1,1372 @@
+/* ======================================
+   RECEIPT MANAGEMENT FRONTEND ONLY
+====================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f7f8fc;
+    color: #142438;
+    margin: 0;
+    padding: 0;
+}
+
+.receipt-content {
+    padding: 20px 24px 35px;
+}
+
+/* PAGE HEADING */
+
+.receipt-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 15px;
+    margin-bottom: 16px;
+}
+
+.heading-icon {
+    width: 44px;
+    height: 44px;
+    background: #e7f3ef;
+    color: #007b58;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.heading-icon i {
+    width: 25px;
+    height: 25px;
+}
+
+.receipt-page-heading h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    flex: 1;
+    letter-spacing: -0.8px;
+}
+
+.download-button {
+    border: none;
+    background: #007653;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.download-button:hover {
+    background: #005e42;
+}
+
+/* MAIN LAYOUT */
+
+.receipt-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1.18fr);
+    gap: 32px;
+    align-items: start;
+    padding: 0 20px;
+}
+
+/* ======================================
+   TRANSACTIONS HISTORY (EXACT MATCH)
+====================================== */
+
+.history-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px 20px 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.035);
+    min-width: 0;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.history-heading h2 {
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+}
+
+.history-heading p {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    margin: 0;
+}
+
+.today-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 11px;
+    background: #eff3ff;
+    border: none;
+    border-radius: 9px;
+    color: #142438;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.today-label svg,
+.today-label i {
+    width: 13.5px;
+    height: 13.5px;
+    color: #00805c;
+    flex-shrink: 0;
+}
+
+.today-label .date-arrow {
+    width: 12px;
+    height: 12px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.today-label input[type="date"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.today-label input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* SEARCH */
+
+.receipt-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #eff3ff;
+    border: none;
+    padding: 0 13px;
+    height: 39px;
+    border-radius: 9px;
+    margin-bottom: 11px;
+}
+
+.receipt-search svg,
+.receipt-search i {
+    width: 15px;
+    height: 15px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.receipt-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.receipt-search input::placeholder {
+    color: #64748b;
+}
+
+/* FILTERS */
+
+.receipt-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 13px;
+    margin-bottom: 13px;
+    border-bottom: 1px solid #eef2f6;
+}
+
+.receipt-filters a {
+    text-decoration: none;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.receipt-filters a:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.receipt-filters a.active {
+    background: #008962;
+    color: #ffffff;
+}
+
+/* TRANSACTION ITEMS */
+
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transaction-item {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid #eef2f6;
+    background: #ffffff;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    border-radius: 13px;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.transaction-item:hover {
+    background: #fafbfe;
+    border-color: #dbe3ee;
+}
+
+.transaction-item.selected,
+.transaction-item.active {
+    background: #e8f8f0;
+    border: 1.5px solid #16a377;
+    box-shadow: none;
+}
+
+.transaction-item.active .transaction-top strong,
+.transaction-item.selected .transaction-top strong {
+    color: #007b58;
+}
+
+.transaction-top,
+.transaction-customer,
+.transaction-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.transaction-top strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.transaction-top span {
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+.transaction-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-top: 5px;
+    line-height: 1.25;
+}
+
+.transaction-tag.member-tag {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.transaction-tag.staff-tag {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.transaction-tag.walkin-tag {
+    background: #eef2f6;
+    color: #475569;
+}
+
+.transaction-customer {
+    margin: 9px 0 8px;
+}
+
+.transaction-customer span:not(.rm-prefix):not(.rm-value) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.transaction-customer .is-walkin-name {
+    font-style: italic;
+}
+
+.transaction-customer span svg,
+.transaction-customer span i {
+    color: #007c5a;
+    width: 14.5px;
+    height: 14.5px;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.transaction-customer .amount-cell {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.transaction-customer .rm-prefix {
+    font-size: 10px;
+    font-weight: 700;
+    color: #6b7280;
+    letter-spacing: 0.02em;
+}
+
+.transaction-customer .rm-value {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.02em;
+}
+
+.transaction-bottom {
+    padding-top: 8px;
+    border-top: 1px solid #eef2f6;
+    color: #6b7280;
+}
+
+.transaction-bottom span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+.transaction-bottom svg,
+.transaction-bottom i {
+    width: 13.5px;
+    height: 13.5px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.transaction-bottom small {
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+/* PAGINATION */
+
+.pagination {
+    border-top: 1px solid #eef2f6;
+    padding-top: 12px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination>span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.pagination div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    background: #f3f5f9;
+    color: #64748b;
+    text-decoration: none;
+}
+
+.pagination a.disabled {
+    pointer-events: none;
+    opacity: 0.45;
+}
+
+.pagination strong {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* RECEIPT PREVIEW */
+
+.receipt-preview {
+    min-width: 0;
+}
+
+.official-receipt {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 8px 20px rgba(30, 50, 80, 0.07);
+}
+
+/* FISCAL HEADER */
+
+.fiscal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px dashed #dce4ec;
+    padding-bottom: 12px;
+}
+
+.fiscal-header strong {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #596579;
+}
+
+/* PHARMACY HEADING */
+
+.pharmacy-heading {
+    text-align: center;
+    padding: 20px 0 17px;
+    border-bottom: 1px solid #dce4ec;
+}
+
+.pharmacy-icon {
+    width: 43px;
+    height: 43px;
+    margin: 0 auto 10px;
+    background: #e8f3ef;
+    color: #007d59;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pharmacy-heading h2 {
+    font-size: clamp(16px, 1.5vw, 21px);
+    margin: 0 0 7px;
+    letter-spacing: -0.6px;
+}
+
+.pharmacy-heading p {
+    font-size: 12px;
+    color: #59635f;
+    margin: 5px 0;
+}
+
+.pharmacist-label {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: #eff3ff;
+    padding: 7px 13px;
+    border-radius: 20px;
+    margin-top: 9px;
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+.pharmacist-label i {
+    color: #007d59;
+    width: 15px;
+}
+
+/* CUSTOMER INFORMATION */
+
+.receipt-information {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 0;
+    border-bottom: 1px dashed #dce4ec;
+}
+
+.receipt-information p {
+    font-size: 11px;
+    margin: 7px 0;
+    color: #586477;
+    line-height: 1.5;
+}
+
+.receipt-information strong {
+    color: #17283b;
+    font-weight: 700;
+}
+
+.customer-information {
+    text-align: right;
+}
+
+/* MEDICINE TABLE */
+
+.medicine-table {
+    overflow-x: auto;
+}
+
+.medicine-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    min-width: 400px;
+}
+
+.medicine-table th {
+    font-size: 10px;
+    color: #596579;
+    letter-spacing: 0.5px;
+    padding: 10px 5px;
+    text-align: right;
+    border-bottom: 1px solid #dce4ec;
+}
+
+.medicine-table th:first-child,
+.medicine-table td:first-child {
+    text-align: left;
+}
+
+.medicine-table td {
+    padding: 18px 5px;
+    font-size: 12px;
+    text-align: right;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.medicine-table td:first-child {
+    font-weight: 700;
+    max-width: 180px;
+}
+
+/* TOTALS */
+
+.receipt-totals {
+    padding-top: 10px;
+}
+
+.receipt-totals>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 12px;
+    color: #59635f;
+}
+
+.receipt-totals strong {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.discount-row {
+    color: #007653 !important;
+}
+
+.total-amount {
+    margin-top: 17px !important;
+    padding: 15px;
+    border-radius: 10px;
+    background: #eff3ff;
+    align-items: center;
+    color: #142438 !important;
+}
+
+.total-amount span {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.total-amount strong {
+    color: #007653;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* PAYMENT INFORMATION */
+
+.payment-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 14px 0;
+    border-top: 1px dashed #dce4ec;
+    border-bottom: 1px dashed #dce4ec;
+}
+
+.payment-left {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.payment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #586477;
+}
+
+.payment-row strong {
+    color: #17283b;
+    font-weight: 700;
+}
+
+.payment-row:last-child strong {
+    font-weight: 500;
+}
+
+.payment-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    text-align: right;
+}
+
+.payment-right span {
+    font-size: 12px;
+    color: #586477;
+}
+
+.payment-right strong {
+    font-size: 17px;
+    font-weight: 800;
+    color: #17283b;
+}
+
+/* DARK MODE */
+
+body.dark-mode .payment-row,
+body.dark-mode .payment-right span {
+    color: #94a3b8;
+}
+
+body.dark-mode .payment-row strong,
+body.dark-mode .payment-right strong {
+    color: #e2e8f0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .payment-information {
+        gap: 12px;
+    }
+
+    .payment-left {
+        width: 60%;
+    }
+}
+
+/* BARCODE */
+
+.barcode-area {
+    text-align: center;
+    padding: 22px 0;
+}
+
+.barcode {
+    width: 210px;
+    max-width: 100%;
+    height: 55px;
+    margin: auto;
+    background: repeating-linear-gradient(90deg,
+            #142438 0px,
+            #142438 4px,
+            transparent 4px,
+            transparent 7px,
+            #142438 7px,
+            #142438 13px,
+            transparent 13px,
+            transparent 17px);
+}
+
+.barcode-area p {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #586477;
+}
+
+/* FOOTER */
+
+.receipt-footer {
+    text-align: center;
+    border-top: 1px dashed #dce4ec;
+    padding-top: 20px;
+    margin-top: 5px;
+}
+
+.receipt-footer h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #53615b;
+}
+
+.receipt-footer p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #667085;
+}
+
+/* EMPTY STATES */
+
+.empty-state,
+.empty-receipt {
+    text-align: center;
+    padding: 55px 15px;
+    color: #718096;
+}
+
+.empty-state i,
+.empty-receipt i {
+    width: 40px;
+    height: 40px;
+    color: #0b916c;
+}
+
+.empty-receipt h2 {
+    color: #17283b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .receipt-layout {
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+
+    .receipt-preview {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .receipt-content {
+        padding: 12px;
+    }
+
+    .receipt-page-heading {
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .receipt-page-heading h1 {
+        font-size: 19px;
+    }
+
+    .download-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .history-card {
+        padding: 20px 14px;
+    }
+
+    .official-receipt {
+        padding: 18px 13px;
+    }
+
+    .receipt-information {
+        flex-direction: column;
+    }
+
+    .customer-information {
+        text-align: left;
+    }
+
+    .fiscal-header strong {
+        font-size: 8px;
+    }
+}
+
+/* ======================================
+   DARK MODE
+====================================== */
+
+body.dark-mode {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-mode .main-content {
+    background: #0f172a;
+}
+
+/* MAIN PANELS */
+
+body.dark-mode .receipt-page-heading,
+body.dark-mode .history-card,
+body.dark-mode .official-receipt {
+    background: #1e293b;
+    color: #e2e8f0;
+    box-shadow: none;
+}
+
+/* HEADING & DATE PILL */
+
+body.dark-mode .heading-icon,
+body.dark-mode .pharmacy-icon {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+body.dark-mode .receipt-page-heading h1,
+body.dark-mode .history-heading h2,
+body.dark-mode .pharmacy-heading h2 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .today-label {
+    background: #273549;
+    border: 1px solid #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .today-label svg,
+body.dark-mode .today-label i {
+    color: #6ee7b7;
+}
+
+body.dark-mode .today-label .date-arrow {
+    color: #cbd5e1;
+}
+
+/* SEARCH AND FILTERS */
+
+body.dark-mode .receipt-search,
+body.dark-mode .receipt-filters a,
+body.dark-mode .pharmacist-label {
+    background: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-mode .receipt-search input {
+    color: #f1f5f9;
+}
+
+body.dark-mode .receipt-search input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .receipt-filters a.active {
+    background: #10b981;
+    color: #ffffff;
+}
+
+/* TRANSACTION HISTORY */
+
+body.dark-mode .transaction-item {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .transaction-item:hover {
+    background: #273549;
+}
+
+body.dark-mode .transaction-item.selected,
+body.dark-mode .transaction-item.active {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1.5px solid #10b981;
+}
+
+/* RECEIPT NO & CUSTOMER NAME */
+
+body.dark-mode .transaction-top strong,
+body.dark-mode .transaction-item .transaction-top strong {
+    color: #f1f5f9;
+}
+
+body.dark-mode .transaction-item.selected .transaction-top strong,
+body.dark-mode .transaction-item.active .transaction-top strong {
+    color: #6ee7b7;
+}
+
+body.dark-mode .transaction-customer span:not(.rm-prefix):not(.rm-value),
+body.dark-mode .transaction-item .transaction-customer span:not(.rm-prefix):not(.rm-value) {
+    color: #f1f5f9;
+}
+
+body.dark-mode .transaction-customer .rm-value,
+body.dark-mode .pagination strong {
+    color: #f1f5f9;
+}
+
+/* CUSTOMER BADGES */
+
+body.dark-mode .transaction-tag.member-tag {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+body.dark-mode .transaction-tag.staff-tag {
+    background: #312e81;
+    color: #c7d2fe;
+}
+
+body.dark-mode .transaction-tag.walkin-tag {
+    background: #475569;
+    color: #e2e8f0;
+}
+
+/* SECONDARY TEXT */
+
+body.dark-mode .history-heading p,
+body.dark-mode .transaction-top span,
+body.dark-mode .transaction-bottom,
+body.dark-mode .transaction-bottom span,
+body.dark-mode .transaction-bottom small,
+body.dark-mode .transaction-customer .rm-prefix,
+body.dark-mode .pagination>span,
+body.dark-mode .fiscal-header strong,
+body.dark-mode .pharmacy-heading p,
+body.dark-mode .receipt-information p,
+body.dark-mode .medicine-table th,
+body.dark-mode .receipt-totals>div,
+body.dark-mode .payment-information div,
+body.dark-mode .barcode-area p,
+body.dark-mode .receipt-footer p {
+    color: #94a3b8;
+}
+
+/* PRIMARY TEXT */
+
+body.dark-mode .receipt-information strong,
+body.dark-mode .payment-information strong,
+body.dark-mode .receipt-footer h3,
+body.dark-mode .empty-receipt h2 {
+    color: #e2e8f0;
+}
+
+/* BORDERS */
+
+body.dark-mode .receipt-filters,
+body.dark-mode .transaction-bottom,
+body.dark-mode .pagination,
+body.dark-mode .fiscal-header,
+body.dark-mode .pharmacy-heading,
+body.dark-mode .receipt-information,
+body.dark-mode .medicine-table th,
+body.dark-mode .medicine-table td,
+body.dark-mode .payment-information,
+body.dark-mode .receipt-footer {
+    border-color: #334155;
+}
+
+/* ICONS */
+
+body.dark-mode .transaction-customer span i,
+body.dark-mode .transaction-customer span svg,
+body.dark-mode .pharmacist-label i {
+    color: #6ee7b7;
+}
+
+body.dark-mode .transaction-bottom i,
+body.dark-mode .transaction-bottom svg,
+body.dark-mode .receipt-search i,
+body.dark-mode .receipt-search svg,
+body.dark-mode .pagination a {
+    color: #94a3b8;
+}
+
+/* TOTAL AMOUNT */
+
+body.dark-mode .discount-row {
+    color: #6ee7b7 !important;
+}
+
+body.dark-mode .total-amount {
+    background: #334155;
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .total-amount strong {
+    color: #6ee7b7;
+}
+
+/* BARCODE */
+
+body.dark-mode .barcode {
+    background: repeating-linear-gradient(90deg,
+            #e2e8f0 0px,
+            #e2e8f0 4px,
+            transparent 4px,
+            transparent 7px,
+            #e2e8f0 7px,
+            #e2e8f0 13px,
+            transparent 13px,
+            transparent 17px);
+}
+
+/* ======================================
+   PRINT / SAVE AS PDF
+====================================== */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sidebar,
+    .topbar,
+    .receipt-page-heading,
+    .history-card,
+    .empty-receipt {
+        display: none !important;
+    }
+
+    .main-content,
+    .receipt-content,
+    .receipt-layout,
+    .receipt-preview {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+    }
+
+    .official-receipt {
+        background: #ffffff !important;
+        color: #142438 !important;
+        width: 100% !important;
+        padding: 15px !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .official-receipt * {
+        color: #142438 !important;
+        border-color: #dce4ec !important;
+    }
+
+    .official-receipt .total-amount {
+        background: #eff3ff !important;
+    }
+
+    .official-receipt .total-amount strong,
+    .official-receipt .discount-row,
+    .official-receipt .discount-row * {
+        color: #007653 !important;
+    }
+
+    .official-receipt .pharmacist-label {
+        background: #eff3ff !important;
+    }
+
+    .official-receipt .pharmacy-icon {
+        background: #e8f3ef !important;
+    }
+
+    .official-receipt .barcode {
+        background: repeating-linear-gradient(90deg,
+                #142438 0px,
+                #142438 4px,
+                transparent 4px,
+                transparent 7px,
+                #142438 7px,
+                #142438 13px,
+                transparent 13px,
+                transparent 17px) !important;
+    }
+
+    .medicine-table {
+        overflow: visible !important;
+    }
+
+    .medicine-table table {
+        min-width: 0 !important;
+    }
+
+    .medicine-table tr,
+    .receipt-totals,
+    .payment-information,
+    .receipt-footer {
+        break-inside: avoid;
+    }
+}
+
+/* CUSTOMER CATEGORY BADGES */
+.customer-information .category-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.customer-information .category-badge.category-member {
+    background: #d1fae5;
+    color: #047857;
+}
+
+body.dark-mode .customer-information .category-badge.category-member {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.customer-information .category-badge.category-staff {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+body.dark-mode .customer-information .category-badge.category-staff {
+    background: #312e81;
+    color: #c7d2fe;
+}
+
+.customer-information .category-badge.category-walkin {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+body.dark-mode .customer-information .category-badge.category-walkin {
+    background: #475569;
+    color: #e2e8f0;
+}
+
+.receipt-totals>div:not(.total-amount) {
+    margin: 7px 0;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.receipt-totals>div:not(.total-amount) strong {
+    font-weight: 500;
+}
+
+.receipt-totals .discount-row {
+    color: #007653 !important;
+    font-weight: 600;
+}
+
+.receipt-totals .rounding-row {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+/* Dark Mode */
+
+body.dark-mode .receipt-totals .discount-row {
+    color: #6ee7b7 !important;
+}
+
+/* PRINT CUSTOMER CATEGORY BADGES */
+
+@media print {
+    body .official-receipt .customer-information .category-badge.category-member {
+        background: #d1fae5 !important;
+        color: #047857 !important;
+    }
+
+    body .official-receipt .customer-information .category-badge.category-staff {
+        background: #e0e7ff !important;
+        color: #4338ca !important;
+    }
+
+    body .official-receipt .customer-information .category-badge.category-walkin {
+        background: #e2e8f0 !important;
+        color: #475569 !important;
+    }
+}
+
+/* =========================================
+   RECEIPT TYPOGRAPHY IMPROVEMENT
+   ========================================= */
+
+@media screen {
+
+    /* FISCAL HEADER */
+
+    .official-receipt .fiscal-header strong {
+        font-size: 11px;
+    }
+
+    /* PHARMACY HEADING */
+
+    .official-receipt .pharmacy-heading h2 {
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .official-receipt .pharmacy-heading p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .official-receipt .pharmacist-label {
+        font-size: 12px;
+    }
+
+    /* RECEIPT & CUSTOMER INFORMATION */
+
+    .official-receipt .receipt-information p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .official-receipt .receipt-information strong {
+        font-size: 13px;
+    }
+
+    /* MEDICINE TABLE */
+
+    .official-receipt .medicine-table th {
+        font-size: 12px;
+    }
+
+    .official-receipt .medicine-table td {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* TRANSACTION TOTALS */
+
+    .official-receipt .receipt-totals>div {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .official-receipt .receipt-totals strong {
+        font-size: 14px;
+    }
+
+    /* TOTAL AMOUNT */
+
+    .official-receipt .total-amount span {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .official-receipt .total-amount strong {
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    /* PAYMENT INFORMATION */
+
+    .official-receipt .payment-information div {
+        font-size: 13px;
+    }
+
+    .official-receipt .payment-information span {
+        font-size: 13px;
+    }
+
+    .official-receipt .payment-information strong {
+        font-size: 14px;
+    }
+
+    .official-receipt .payment-information div:last-child strong {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    /* BARCODE */
+
+    .official-receipt .barcode-area p {
+        font-size: 12px;
+    }
+
+    /* RECEIPT FOOTER */
+
+    .official-receipt .receipt-footer h3 {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .official-receipt .receipt-footer p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+}
+
+/* COMPACT RECEIPT PREVIEW */
+
+@media screen {
+    .receipt-preview .official-receipt {
+        width: 90%;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 24px;
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+}
