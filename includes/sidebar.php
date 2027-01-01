@@ -36,14 +36,9 @@ if (empty($_SESSION['csrf_token'])) {
             <ul class="nav-list">
 
                 <!-- Staff Account Management -->
-                <li class="nav-item <?php
-                                    echo $isAdmin
-                                        ? ($currentPage === 'staff-management.php' ? 'active' : '')
-                                        : 'restricted';
-                                    ?>">
+                <?php if ($isAdmin): ?>
 
-                    <?php if ($isAdmin): ?>
-
+                    <li class="nav-item <?php echo $currentPage === 'staff-management.php' ? 'active' : ''; ?>">
                         <a href="staff-management.php">
                             <i data-lucide="users"></i>
                             <span class="nav-text-wrap">
@@ -51,25 +46,9 @@ if (empty($_SESSION['csrf_token'])) {
                             </span>
                             <span class="badge-admin">ADMIN</span>
                         </a>
+                    </li>
 
-                    <?php else: ?>
-
-                        <a class="restricted-link"
-                            role="link"
-                            aria-disabled="true"
-                            title="Access restricted to Pharmacy Admin only">
-
-                            <i data-lucide="users"></i>
-                            <span class="nav-text-wrap">
-                                Staff Account<br>Management
-                            </span>
-                            <i data-lucide="lock" class="restricted-lock"></i>
-
-                        </a>
-
-                    <?php endif; ?>
-
-                </li>
+                <?php endif; ?>
 
                 <!-- Stock Management -->
                 <li class="nav-item <?php echo $currentPage === 'dashboard.php' ? 'active' : ''; ?>">

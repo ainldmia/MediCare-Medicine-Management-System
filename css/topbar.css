@@ -46,7 +46,7 @@
     border: 1px solid var(--topbar-border-color);
     padding: 7px 14px;
     border-radius: 8px;
-    font-size: 12.5px;
+    font-size: 0.9375rem;
     font-weight: 600;
     color: var(--topbar-text-secondary);
     box-shadow: var(--topbar-shadow-sm);
@@ -81,13 +81,13 @@
 }
 
 .topbar .user-name {
-    font-size: 13.5px;
+    font-size: 1rem;
     font-weight: 700;
     color: #0f172a;
 }
 
 .topbar .user-role {
-    font-size: 12px;
+    font-size: 0.875rem;
     font-weight: 600;
     color: #059669;
 }
@@ -101,7 +101,7 @@
     border: 2px solid #99e2c8;
     box-shadow: var(--topbar-shadow-sm);
     color: #047857;
-    font-size: 13px;
+    font-size: 0.9375rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -152,5 +152,37 @@ body.dark-mode .topbar .user-profile {
         padding: 12px;
         flex-wrap: wrap;
         gap: 12px;
+    }
+}
+
+.topbar {
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.topbar .user-profile {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.topbar .user-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .topbar .user-profile {
+        padding-left: 0;
+        border-left: none;
+        text-align: left;
+    }
+
+    .topbar .user-name {
+        white-space: normal;
+    }
+
+    .topbar .date-pill {
+        padding-inline: 8px;
+        font-size: 0.875rem;
     }
 }

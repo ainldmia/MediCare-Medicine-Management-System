@@ -61,7 +61,7 @@
 }
 
 .sidebar .brand-text h1 {
-    font-size: 14.5px;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--sb-primary);
     line-height: 1.22;
@@ -69,7 +69,7 @@
 }
 
 .sidebar .brand-text span {
-    font-size: 13px;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--sb-primary);
 }
@@ -79,7 +79,7 @@
 ================================ */
 
 .sidebar .nav-label {
-    font-size: 10.5px;
+    font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     color: var(--sb-muted);
@@ -105,7 +105,7 @@
     text-decoration: none;
     color: var(--sb-secondary);
     font-weight: 500;
-    font-size: 13.5px;
+    font-size: 1rem;
     transition: all 0.2s ease;
 }
 
@@ -145,7 +145,7 @@
     margin-left: auto;
     background-color: #e2e8f0;
     color: #64748b;
-    font-size: 9.5px;
+    font-size: 0.8125rem;
     font-weight: 700;
     padding: 2px 6px;
     border-radius: 4px;
@@ -174,7 +174,7 @@
     padding: 9px 12px;
     border-radius: 8px;
     color: var(--sb-secondary);
-    font-size: 13px;
+    font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
     text-align: left;
@@ -288,35 +288,6 @@ body.dark-mode .sidebar .footer-btn.sign-out {
 }
 
 /* ==============================
-   RESTRICTED NAVIGATION MENU
-   ============================== */
-
-.sidebar .nav-item.restricted {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.sidebar .nav-item.restricted .restricted-link {
-    cursor: not-allowed;
-    background: transparent;
-    text-decoration: none;
-}
-
-.sidebar .nav-item.restricted:hover,
-.sidebar .nav-item.restricted .restricted-link:hover {
-    background: transparent;
-    cursor: not-allowed;
-}
-
-.sidebar .nav-item.restricted .restricted-lock {
-    width: 14px;
-    height: 14px;
-    min-width: 14px;
-    margin-left: auto;
-    flex-shrink: 0;
-}
-
-/* ==============================
    LOGOUT FORM
    ============================== */
 
@@ -328,4 +299,27 @@ body.dark-mode .sidebar .footer-btn.sign-out {
 
 .sidebar-footer .logout-form .sign-out {
     width: 100%;
+}
+
+/* Keep longer menu labels readable at larger text sizes. */
+.sidebar .nav-item a {
+    padding-inline: 10px;
+    gap: 10px;
+    line-height: 1.4;
+}
+
+.sidebar .nav-text-wrap {
+    min-width: 0;
+}
+
+.sidebar .badge-admin {
+    flex-shrink: 0;
+}
+
+.sidebar .brand-text {
+    line-height: 1.4;
+}
+
+.sidebar .nav-label {
+    color: var(--sb-secondary);
 }
