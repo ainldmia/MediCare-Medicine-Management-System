@@ -1,0 +1,141 @@
+/* Shared MPMMS topbar — based on Medicine Inventory */
+
+.topbar {
+    --topbar-bg-surface: #ffffff;
+    --topbar-border-color: #e2e8f0;
+    --topbar-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+    --topbar-bg-input: #eef2f6;
+    --topbar-text-secondary: #64748b;
+    --topbar-primary-green: #10b981;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-sizing: border-box;
+    line-height: 1.45;
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+}
+
+body.dark-mode .topbar {
+    --topbar-bg-surface: #1e293b;
+    --topbar-border-color: #334155;
+    --topbar-bg-input: #273549;
+    --topbar-text-secondary: #cbd5e1;
+    border-color: var(--topbar-border-color);
+}
+
+.topbar {
+    margin-left: 24px;
+    background-color: var(--topbar-bg-surface);
+    border: 2px solid #ffffff;
+    border-top: none;
+    border-right: none;
+    border-radius: 0 0 8px 8px;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 0 1px var(--topbar-border-color), var(--topbar-shadow-sm);
+}
+
+.topbar .date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--topbar-bg-input);
+    border: 1px solid var(--topbar-border-color);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--topbar-text-secondary);
+    box-shadow: var(--topbar-shadow-sm);
+}
+
+.topbar .date-pill i,
+.topbar .date-pill svg {
+    width: 15px;
+    height: 15px;
+    color: var(--topbar-primary-green);
+    flex-shrink: 0;
+}
+
+.topbar .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 16px;
+    border-left: 1.5px solid #dbeafe;
+}
+
+.topbar .user-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.topbar .user-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.topbar .user-role {
+    font-size: 12px;
+    font-weight: 600;
+    color: #059669;
+}
+
+.topbar .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #99e2c8;
+    box-shadow: var(--topbar-shadow-sm);
+}
+
+.topbar .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ecfdf5;
+    border: 2px solid #99e2c8;
+    color: #047857;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+body.dark-mode .topbar .avatar {
+    background: #064e3b;
+    border-color: #34d399;
+    color: #a7f3d0;
+}
+
+body.dark-mode .topbar .user-name {
+    color: #f8fafc;
+}
+
+body.dark-mode .topbar .user-role {
+    color: #34d399;
+}
+
+body.dark-mode .topbar .user-profile {
+    border-left-color: #475569;
+}
+
+.topbar .date-pill {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        margin-left: 12px;
+        padding: 12px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
