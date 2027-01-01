@@ -24,7 +24,7 @@ body {
     min-height: 100vh;
     background: var(--bg-main);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
@@ -49,7 +49,7 @@ body {
 }
 
 .header h3 {
-    font-size: 17px;
+    font-size: 1.1875rem;
     font-weight: 700;
     letter-spacing: -0.5px;
     color: #111827;
@@ -100,7 +100,7 @@ body {
 ======================================== */
 
 .login-card h1 {
-    font-size: 25px;
+    font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: -0.8px;
     line-height: 1.3;
@@ -109,7 +109,7 @@ body {
 }
 
 .subtitle {
-    font-size: 15px;
+    font-size: 1.0625rem;
     font-weight: 500;
     color: var(--text-secondary);
     margin-bottom: 10px;
@@ -128,7 +128,7 @@ body {
     border-radius: 20px;
     background: #e8efff;
     color: #53617c;
-    font-size: 11px;
+    font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.2px;
     margin-bottom: 25px;
@@ -136,7 +136,7 @@ body {
 
 .portal-label span {
     color: #047857;
-    font-size: 10px;
+    font-size: 0.8125rem;
 }
 
 /* ========================================
@@ -152,7 +152,7 @@ body {
     color: #b91c1c;
     padding: 10px;
     border-radius: 9px;
-    font-size: 13px;
+    font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.5;
     margin-bottom: 18px;
@@ -199,7 +199,7 @@ form {
 
 form label {
     display: block;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: 700;
     margin-bottom: 6px;
     color: #142338;
@@ -239,7 +239,7 @@ form label {
     border: none;
     outline: none;
     background: transparent;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: 500;
     color: #334155;
 }
@@ -294,7 +294,7 @@ form label {
     border-radius: 8px;
     background: var(--primary-green);
     color: white;
-    font-size: 16px;
+    font-size: 1.125rem;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.2s;
@@ -325,7 +325,7 @@ form label {
     align-items: center;
     justify-content: center;
     gap: 5px;
-    font-size: 11px;
+    font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.5px;
     margin-bottom: 6px;
@@ -338,7 +338,7 @@ form label {
 }
 
 .security-notice p {
-    font-size: 13px;
+    font-size: 0.9375rem;
     font-weight: 400;
     line-height: 1.75;
 }
@@ -362,7 +362,7 @@ form label {
     }
 
     .header h3 {
-        font-size: 13px;
+        font-size: 0.9375rem;
         line-height: 1.5;
     }
 
@@ -380,15 +380,15 @@ form label {
     }
 
     .login-card h1 {
-        font-size: 23px;
+        font-size: 1.5625rem;
     }
 
     .subtitle {
-        font-size: 13px;
+        font-size: 0.9375rem;
     }
 
     .portal-label {
-        font-size: 10px;
+        font-size: 0.8125rem;
     }
 
     .security-notice {
@@ -396,6 +396,24 @@ form label {
     }
 
     .security-notice p {
-        font-size: 12px;
+        font-size: 0.875rem;
+    }
+}
+
+.login-card {
+    max-width: 32rem;
+}
+
+@media (max-width: 600px) {
+    .header h3 {
+        font-size: 1rem;
+    }
+
+    .login-container {
+        padding: 112px 16px 24px;
+    }
+
+    .login-card {
+        padding: 24px 18px;
     }
 }
