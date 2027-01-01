@@ -350,6 +350,7 @@ const statusFilter = document.getElementById("statusFilter");
 function filterStaff() {
 
     const searchValue = staffSearch.value.toLowerCase().trim();
+    const usernameQuery = searchValue.replace(/^@+/, "");
     const selectedRole = roleFilter.value;
     const selectedStatus = statusFilter.value;
 
@@ -359,7 +360,7 @@ function filterStaff() {
         const matchesSearch =
             staff.staff_id.toLowerCase().includes(searchValue) ||
             staff.full_name.toLowerCase().includes(searchValue) ||
-            staff.username.toLowerCase().includes(searchValue);
+            (usernameQuery !== "" && staff.username.toLowerCase().includes(usernameQuery));
 
         // Filter by Role
         const matchesRole =
@@ -415,23 +416,11 @@ const closeAddStaff = document.getElementById("closeAddStaff");
 const cancelAddStaff = document.getElementById("cancelAddStaff");
 const addStaffForm = document.getElementById("addStaffForm");
 
-// Generate Temporary Staff ID
-function generateStaffId() {
-
-    const highestId = staffData.reduce(function (max, staff) {
-        const match = String(staff.staff_id).match(/^STF(\d+)$/i);
-        const number = match ? parseInt(match[1], 10) : 0;
-        return Math.max(max, number);
-    }, 0);
-
-    return "STF" + String(highestId + 1).padStart(3, "0");
-}
-
 // Open Modal
 function openStaffModal() {
     addStaffForm.reset();
     document.getElementById("staffFormError").textContent = "";
-    document.getElementById("newStaffId").value = generateStaffId();
+    document.getElementById("newStaffId").value = "Assigned on save";
     addStaffModal.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("newStaffName").focus();
@@ -545,7 +534,7 @@ addStaffForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
     const fullName = document.getElementById("newStaffName").value.trim();
-    const username = document.getElementById("newStaffUsername").value.trim();
+    const username = document.getElementById("newStaffUsername").value.trim().replace(/^@+/, "").trim();
     const password = document.getElementById("newStaffPassword").value;
     const confirmPassword = document.getElementById("confirmStaffPassword").value;
     const role = document.querySelector(
@@ -638,7 +627,7 @@ addStaffForm.addEventListener("submit", async function (event) {
         closeStaffModal();
 
         // Success message
-        alert("Staff account created successfully!");
+        alert("Staff account created successfully! Staff ID: " + result.staff_id);
 
     } catch (error) {
 

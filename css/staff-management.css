@@ -2,7 +2,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.45;
     background-color: #f4f7fa;
     color: #1e293b;
@@ -34,7 +34,7 @@ textarea {
     color: #065f46;
     padding: 7px 12px;
     border-radius: 25px;
-    font-size: 12px;
+    font-size: 0.875rem;
     font-weight: 600;
 }
 
@@ -49,7 +49,7 @@ textarea {
 }
 
 .staff-page-heading h1 {
-    font-size: 30px;
+    font-size: 2rem;
     color: #102033;
     font-weight: 700;
     margin: 0;
@@ -63,7 +63,7 @@ textarea {
     border: none;
     padding: 12px 18px;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
@@ -107,7 +107,7 @@ textarea {
 
 .staff-search span {
     color: #536078;
-    font-size: 20px;
+    font-size: 1.375rem;
 }
 
 .staff-search input {
@@ -118,7 +118,7 @@ textarea {
     background: transparent;
 
     color: #102033;
-    font-size: 13px;
+    font-size: 1rem;
     font-weight: 400;
 }
 
@@ -134,7 +134,7 @@ textarea {
     border: none;
     border-radius: 8px;
     padding: 11px 12px;
-    font-size: 13px;
+    font-size: 1rem;
     cursor: pointer;
     outline: none;
 }
@@ -172,7 +172,7 @@ textarea {
     color: #536078;
     letter-spacing: 0.3px;
     text-align: left;
-    font-size: 11px;
+    font-size: 0.8125rem;
     font-weight: 700;
 }
 
@@ -182,7 +182,7 @@ textarea {
     color: #536078;
     border-bottom: 1px solid #edf2f7;
     vertical-align: middle;
-    font-size: 13px;
+    font-size: 1rem;
     font-weight: 400;
 }
 
@@ -217,7 +217,7 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: 600;
 }
 
@@ -235,7 +235,7 @@ textarea {
     gap: 7px;
     padding: 7px 10px;
     border-radius: 25px;
-    font-size: 11px;
+    font-size: 0.875rem;
     font-weight: 600;
 }
 
@@ -257,7 +257,7 @@ textarea {
     gap: 5px;
     padding: 5px 12px;
     border-radius: 20px;
-    font-size: 13px;
+    font-size: 0.9375rem;
     font-weight: 600;
 }
 
@@ -289,7 +289,7 @@ textarea {
     color: #536078;
     cursor: pointer;
     padding: 0;
-    font-size: 18px;
+    font-size: 1.25rem;
     transition: 0.2s;
 }
 
@@ -313,7 +313,7 @@ textarea {
     justify-content: space-between;
     background-color: #edf2fc;
     padding: 14px 16px;
-    font-size: 12px;
+    font-size: 0.875rem;
     color: #475569;
 }
 
@@ -407,13 +407,13 @@ body.dark-mode .staff-id {
     }
 
     .staff-page-heading h1 {
-        font-size: 24px;
+        font-size: 1.625rem;
     }
 
     .staff-table-footer {
         flex-wrap: wrap;
         gap: 12px;
-        font-size: 12.5px;
+        font-size: 0.9375rem;
         font-weight: 400;
     }
 }
@@ -437,7 +437,7 @@ body.dark-mode .staff-id {
     text-align: center;
     padding: 40px 15px;
     color: #94a3b8;
-    font-size: 14px;
+    font-size: 1rem;
 }
 
 /* ==============================
@@ -521,7 +521,7 @@ body.dark-mode .staff-id {
 
     color: #102033;
     margin: 0;
-    font-size: 19px;
+    font-size: 1.3125rem;
     font-weight: 700;
 }
 
@@ -530,13 +530,13 @@ body.dark-mode .staff-id {
     color: #102033;
     padding: 4px 10px;
     border-radius: 20px;
-    font-size: 11px;
+    font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.5px;
 }
 
 .modal-heading p {
-    font-size: 14px;
+    font-size: 1rem;
     color: #40534c;
     margin-top: 6px;
     margin-bottom: 0;
@@ -553,7 +553,7 @@ body.dark-mode .staff-id {
     color: #40534c;
     border: none;
     border-radius: 9px;
-    font-size: 24px;
+    font-size: 1.625rem;
     cursor: pointer;
 }
 
@@ -582,7 +582,7 @@ body.dark-mode .staff-id {
 .staff-form-group label {
 
     color: #102033;
-    font-size: 12.5px;
+    font-size: 1rem;
     font-weight: 600;
 }
 
@@ -601,7 +601,7 @@ body.dark-mode .staff-id {
 }
 
 .form-label-row small {
-    font-size: 12px;
+    font-size: 0.875rem;
     color: #536078;
     font-weight: 600;
 }
@@ -611,7 +611,7 @@ body.dark-mode .staff-id {
     color: #006b50;
     padding: 4px 8px;
     border-radius: 5px;
-    font-size: 11px;
+    font-size: 0.875rem;
 }
 
 /* Two Column Form */
@@ -646,7 +646,7 @@ body.dark-mode .staff-id {
     border: none;
     outline: none;
     color: #102033;
-    font-size: 13.5px;
+    font-size: 1rem;
     font-weight: 400;
 }
 
@@ -655,7 +655,7 @@ body.dark-mode .staff-id {
 }
 
 .modal-input-group .input-icon {
-    font-size: 20px;
+    font-size: 1.375rem;
     color: #40534c;
     flex-shrink: 0;
 }
@@ -717,7 +717,7 @@ body.dark-mode .staff-id {
 }
 
 .role-option-heading h3 {
-    font-size: 17px;
+    font-size: 1.1875rem;
     font-weight: 600;
     color: #102033;
     margin: 0;
@@ -725,7 +725,7 @@ body.dark-mode .staff-id {
 
 .role-option-content p {
     color: #40534c;
-    font-size: 13px;
+    font-size: 0.9375rem;
     line-height: 1.5;
     margin: 10px 0 0;
 }
@@ -755,7 +755,7 @@ body.dark-mode .staff-id {
 .role-option input:checked+.role-option-content .role-indicator::after {
     content: "✓";
     color: white;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: bold;
 }
 
@@ -777,7 +777,7 @@ body.dark-mode .staff-id {
     color: #536078;
     padding: 0;
     cursor: pointer;
-    font-size: 18px;
+    font-size: 1.25rem;
 }
 
 .modal-password-toggle svg {
@@ -805,11 +805,11 @@ body.dark-mode .staff-id {
 
 .security-policy-icon {
     color: #006b50;
-    font-size: 20px;
+    font-size: 1.375rem;
 }
 
 .security-policy h4 {
-    font-size: 15px;
+    font-size: 1.0625rem;
     font-weight: 500;
     color: #102033;
     margin: 0 0 5px;
@@ -817,7 +817,7 @@ body.dark-mode .staff-id {
 
 .security-policy p {
     color: #40534c;
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.5;
     margin: 0;
 }
@@ -826,7 +826,7 @@ body.dark-mode .staff-id {
 
 #staffFormError {
     color: #dc2626;
-    font-size: 13px;
+    font-size: 0.9375rem;
     margin: 0;
 }
 
@@ -855,7 +855,7 @@ body.dark-mode .staff-id {
     padding: 13px 24px;
 
     cursor: pointer;
-    font-size: 13px;
+    font-size: 0.9375rem;
     font-weight: 600;
 }
 
@@ -872,7 +872,7 @@ body.dark-mode .staff-id {
 
 
     cursor: pointer;
-    font-size: 13px;
+    font-size: 0.9375rem;
     font-weight: 600;
 }
 
@@ -972,7 +972,7 @@ body.dark-mode #staffFormError {
     }
 
     .modal-title-row h2 {
-        font-size: 19px;
+        font-size: 1.3125rem;
         font-weight: 700;
     }
 
@@ -1000,7 +1000,7 @@ body.dark-mode #staffFormError {
     .cancel-staff-btn,
     .create-staff-btn {
         padding: 12px 16px;
-        font-size: 13px;
+        font-size: 0.9375rem;
     }
 }
 
@@ -1060,7 +1060,7 @@ body.dark-mode #staffFormError {
 
     color: #102033;
     margin: 0;
-    font-size: 19px;
+    font-size: 1.3125rem;
     font-weight: 700;
 }
 
@@ -1070,7 +1070,7 @@ body.dark-mode #staffFormError {
     background: none;
     border: none;
     color: #536078;
-    font-size: 32px;
+    font-size: 2.125rem;
     cursor: pointer;
     line-height: 1;
 }
@@ -1106,7 +1106,7 @@ body.dark-mode #staffFormError {
     background-color: #e8faf3;
     border: 1px solid #a7f3d0;
     color: #047857;
-    font-size: 24px;
+    font-size: 1.625rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -1124,7 +1124,7 @@ body.dark-mode #staffFormError {
     color: #102033;
     margin: 0 0 8px;
     overflow-wrap: anywhere;
-    font-size: 19px;
+    font-size: 1.3125rem;
     font-weight: 700;
 }
 
@@ -1137,7 +1137,7 @@ body.dark-mode #staffFormError {
     border: 1px solid #86d9bb;
     border-radius: 25px;
     padding: 5px 13px;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: 600;
 }
 
@@ -1178,12 +1178,12 @@ body.dark-mode #staffFormError {
 
 .dossier-info-row>span {
     color: #536078;
-    font-size: 15px;
+    font-size: 1.0625rem;
 }
 
 .dossier-info-row strong {
     color: #102033;
-    font-size: 15px;
+    font-size: 1.0625rem;
     font-weight: 500;
     text-align: right;
     overflow-wrap: anywhere;
@@ -1221,7 +1221,7 @@ body.dark-mode #staffFormError {
     border: 1px solid #cbd5e1;
     border-radius: 14px;
     padding: 14px;
-    font-size: 17px;
+    font-size: 1.1875rem;
     font-weight: 600;
     cursor: pointer;
     box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05);
@@ -1310,11 +1310,11 @@ body.dark-mode .dossier-done-btn:hover {
         width: 55px;
         height: 55px;
         min-width: 55px;
-        font-size: 22px;
+        font-size: 1.5rem;
     }
 
     .dossier-profile-info h3 {
-        font-size: 19px;
+        font-size: 1.3125rem;
         font-weight: 700;
     }
 
@@ -1324,7 +1324,7 @@ body.dark-mode .dossier-done-btn:hover {
 
     .dossier-info-row>span,
     .dossier-info-row strong {
-        font-size: 13px;
+        font-size: 0.9375rem;
     }
 }
 
@@ -1389,7 +1389,7 @@ body.dark-mode .dossier-done-btn:hover {
 
 
     color: #0f172a;
-    font-size: 19px;
+    font-size: 1.3125rem;
     font-weight: 700;
 }
 
@@ -1399,7 +1399,7 @@ body.dark-mode .dossier-done-btn:hover {
     color: #047857;
     border-radius: 20px;
     padding: 5px 12px;
-    font-size: 13px;
+    font-size: 0.9375rem;
     font-weight: 600;
 }
 
@@ -1409,7 +1409,7 @@ body.dark-mode .dossier-done-btn:hover {
     background: none;
     border: none;
     color: #94a3b8;
-    font-size: 28px;
+    font-size: 1.875rem;
     cursor: pointer;
 }
 
@@ -1436,7 +1436,7 @@ body.dark-mode .dossier-done-btn:hover {
     align-items: center;
     gap: 10px;
     margin: 0;
-    font-size: 20px;
+    font-size: 1.375rem;
     font-weight: 600;
     color: #0f172a;
 }
@@ -1453,7 +1453,7 @@ body.dark-mode .dossier-done-btn:hover {
 
 .edit-required-note {
     color: #94a3b8;
-    font-size: 13px;
+    font-size: 0.9375rem;
 }
 
 /* Two Column Form */
@@ -1475,7 +1475,7 @@ body.dark-mode .dossier-done-btn:hover {
 
     letter-spacing: 0.5px;
     color: #334155;
-    font-size: 12.5px;
+    font-size: 1rem;
     font-weight: 600;
 }
 
@@ -1515,7 +1515,7 @@ body.dark-mode .dossier-done-btn:hover {
 
 .edit-input-icon {
     color: #94a3b8;
-    font-size: 22px;
+    font-size: 1.5rem;
     font-weight: 600;
 }
 
@@ -1530,7 +1530,7 @@ body.dark-mode .dossier-done-btn:hover {
     outline: none;
     color: #0f172a;
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 1rem;
     font-weight: 400;
 }
 
@@ -1557,13 +1557,13 @@ body.dark-mode .dossier-done-btn:hover {
 
 .edit-password-description {
     margin: -5px 0 24px;
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.6;
     color: #64748b;
 }
 
 .edit-form-group small {
-    font-size: 12px;
+    font-size: 0.875rem;
     line-height: 1.5;
     color: #94a3b8;
 }
@@ -1600,7 +1600,7 @@ body.dark-mode .dossier-done-btn:hover {
 
 #editStaffError,
 #editPasswordMessage {
-    font-size: 13px;
+    font-size: 0.9375rem;
     color: #dc2626;
     line-height: 1.5;
     margin: 12px 0 0;
@@ -1631,7 +1631,7 @@ body.dark-mode .dossier-done-btn:hover {
     border-radius: 12px;
     padding: 13px 24px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 1.0625rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
@@ -1654,7 +1654,7 @@ body.dark-mode .dossier-done-btn:hover {
     border-radius: 12px;
     padding: 14px 25px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 1.0625rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
@@ -1768,7 +1768,7 @@ body.dark-mode #editPasswordMessage {
     }
 
     .edit-title-group h2 {
-        font-size: 19px;
+        font-size: 1.3125rem;
         font-weight: 700;
     }
 
@@ -1815,7 +1815,7 @@ body.dark-mode #editPasswordMessage {
 
     cursor: pointer;
     transition: 0.2s;
-    font-size: 12.5px;
+    font-size: 0.9375rem;
     font-weight: 600;
 }
 
@@ -1849,7 +1849,7 @@ body.dark-mode #editPasswordMessage {
     align-items: center;
     justify-content: center;
     border-radius: 8px;
-    font-size: 12.5px;
+    font-size: 0.9375rem;
     font-weight: 600;
 }
 
@@ -1901,7 +1901,7 @@ body.dark-mode .page-numbers span {
         align-items: center;
         gap: 15px;
         text-align: center;
-        font-size: 12.5px;
+        font-size: 0.9375rem;
         font-weight: 400;
     }
 
@@ -1940,7 +1940,7 @@ body.dark-mode .page-numbers span {
 
 #deleteStaffTitle {
     margin: 0 0 14px;
-    font-size: 27px;
+    font-size: 1.8125rem;
     font-weight: 700;
     color: #102033;
 }
@@ -1949,7 +1949,7 @@ body.dark-mode .page-numbers span {
 
 .delete-description {
     margin: 0 0 28px;
-    font-size: 15px;
+    font-size: 1.0625rem;
     font-weight: 500;
     line-height: 1.6;
     color: #102033;
@@ -1981,7 +1981,7 @@ body.dark-mode .page-numbers span {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 1.375rem;
     font-weight: 600;
 }
 
@@ -1998,7 +1998,7 @@ body.dark-mode .page-numbers span {
 
 
     color: #102033;
-    font-size: 13.5px;
+    font-size: 1rem;
     font-weight: 700;
 }
 
@@ -2007,7 +2007,7 @@ body.dark-mode .page-numbers span {
 
 
     color: #102033;
-    font-size: 12px;
+    font-size: 0.875rem;
     font-weight: 400;
 }
 
@@ -2021,7 +2021,7 @@ body.dark-mode .page-numbers span {
     padding: 5px 10px;
     margin-top: 5px;
     color: #102033;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -2043,7 +2043,7 @@ body.dark-mode .page-numbers span {
     border: 1px solid #cbd5d1;
     border-radius: 15px;
     color: #102033;
-    font-size: 17px;
+    font-size: 1.1875rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
@@ -2066,7 +2066,7 @@ body.dark-mode .page-numbers span {
     border: 1px solid #e58b8b;
     border-radius: 15px;
     color: #102033;
-    font-size: 17px;
+    font-size: 1.1875rem;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s;
@@ -2134,12 +2134,12 @@ body.dark-mode .delete-confirm-btn {
     }
 
     #deleteStaffTitle {
-        font-size: 19px;
+        font-size: 1.3125rem;
         font-weight: 700;
     }
 
     .delete-description {
-        font-size: 13.5px;
+        font-size: 1rem;
         font-weight: 400;
     }
 
@@ -2151,7 +2151,7 @@ body.dark-mode .delete-confirm-btn {
 
     .delete-staff-id {
         margin-left: 56px;
-        font-size: 12px;
+        font-size: 0.875rem;
         font-weight: 600;
     }
 
@@ -2164,13 +2164,13 @@ body.dark-mode .delete-confirm-btn {
     .delete-confirm-btn {
         width: auto;
         padding: 13px;
-        font-size: 14px;
+        font-size: 1rem;
     }
 }
 
 .staff-page-heading h1,
 .staff-page-heading h2 {
-    font-size: 30px !important;
+    font-size: 2rem !important;
     font-weight: 700;
 }
 
@@ -2261,7 +2261,7 @@ body.dark-mode .role-badge.staff svg {
 .staff-created {
     text-align: center;
     color: #475569;
-    font-size: 14px;
+    font-size: 1rem;
     font-weight: 500;
     line-height: 1.5;
 }
@@ -2332,7 +2332,7 @@ body.dark-mode .staff-created.inactive {
 }
 
 #addStaffModal .modal-heading p {
-    font-size: 12px;
+    font-size: 0.875rem;
     margin-top: 4px;
 }
 
@@ -2360,7 +2360,7 @@ body.dark-mode .staff-created.inactive {
 }
 
 #addStaffModal .modal-input-group input {
-    font-size: 13px;
+    font-size: 1rem;
 }
 
 /* Role Selection */
@@ -2378,11 +2378,11 @@ body.dark-mode .staff-created.inactive {
 }
 
 #addStaffModal .role-option-heading h3 {
-    font-size: 14px;
+    font-size: 1rem;
 }
 
 #addStaffModal .role-option-content p {
-    font-size: 12px;
+    font-size: 0.875rem;
     margin-top: 6px;
 }
 
@@ -2401,11 +2401,11 @@ body.dark-mode .staff-created.inactive {
 }
 
 #addStaffModal .security-policy h4 {
-    font-size: 13px;
+    font-size: 0.9375rem;
 }
 
 #addStaffModal .security-policy p {
-    font-size: 12px;
+    font-size: 0.875rem;
 }
 
 /* Modal Footer */
@@ -2418,7 +2418,7 @@ body.dark-mode .staff-created.inactive {
 #addStaffModal .cancel-staff-btn,
 #addStaffModal .create-staff-btn {
     padding: 10px 18px;
-    font-size: 13px;
+    font-size: 0.9375rem;
 }
 
 /* Responsive Design */
@@ -2476,4 +2476,54 @@ svg.confirm-password-icon {
     min-width: 20px;
     flex-shrink: 0;
     stroke-width: 2;
+}
+
+.staff-page-heading,
+.staff-toolbar,
+.staff-table-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.staff-search {
+    flex: 1 1 18rem;
+}
+
+#roleFilter {
+    width: 12rem;
+}
+
+#statusFilter {
+    width: 9rem;
+}
+
+.staff-table {
+    min-width: 60rem;
+}
+
+.staff-table td {
+    line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+    .staff-page-heading h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .staff-search {
+        flex: 1 1 auto;
+    }
+
+    #roleFilter,
+    #statusFilter {
+        width: 100%;
+    }
+
+    .modal-title-row,
+    .edit-title-group,
+    .form-label-row,
+    .pagination {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
 }

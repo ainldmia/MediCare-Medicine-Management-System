@@ -281,7 +281,7 @@ foreach (array_slice($nameParts, 0, 2) as $part) {
                                 <input type="text"
                                     id="newStaffId"
                                     name="staff_id"
-                                    placeholder="STF-005"
+                                    placeholder="Assigned on save"
                                     readonly>
                             </div>
                         </div>
@@ -913,7 +913,7 @@ foreach (array_slice($nameParts, 0, 2) as $part) {
     </div>
 
     <script src="js/sidebar.js"></script>
-    <script src="js/staff-management.js"></script>
+    <script src="js/staff-management.js?v=7"></script>
 
 </body>
 

@@ -388,7 +388,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
 
     $staffId = trim($data['staff_id'] ?? '');
     $fullName = trim($data['full_name'] ?? '');
-    $username = trim($data['username'] ?? '');
+    $username = trim(ltrim(trim($data['username'] ?? ''), '@'));
     $role = $data['role'] ?? '';
     $password = $data['password'] ?? '';
     $confirmPassword = $data['confirm_password'] ?? '';
@@ -650,7 +650,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $fullName = trim($data['full_name'] ?? '');
-    $username = trim($data['username'] ?? '');
+    $username = trim(ltrim(trim($data['username'] ?? ''), '@'));
     $password = $data['password'] ?? '';
     $confirmPassword = $data['confirm_password'] ?? '';
     $role = $data['role'] ?? '';
@@ -742,77 +742,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $check->close();
 
-    // Generate staff ID from database
-    $idResult = $conn->query(
-        "SELECT MAX(CAST(SUBSTRING(staff_id, 4) AS UNSIGNED))
-         AS highest_id FROM staff
-         WHERE staff_id REGEXP '^STF[0-9]+$'"
-    );
-
-    $idRow = $idResult->fetch_assoc();
-
-    $nextId = (int) ($idRow['highest_id'] ?? 0) + 1;
-
-    $staffId = 'STF' . str_pad(
-        (string) $nextId,
-        3,
-        '0',
-        STR_PAD_LEFT
-    );
-
-    // Hash password
-    $passwordHash = password_hash(
-        $password,
-        PASSWORD_DEFAULT
-    );
-
+    // Only one registration at a time may read the maximum and insert the next ID.
+    // Highest IDs that have been deleted can be used again.
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
     $status = 'Active';
-
-    // Insert staff into database
-    $stmt = $conn->prepare(
-        "INSERT INTO staff
-        (staff_id, full_name, username, password_hash, role, status)
-        VALUES (?, ?, ?, ?, ?, ?)"
-    );
-
-    $stmt->bind_param(
-        "ssssss",
-        $staffId,
-        $fullName,
-        $username,
-        $passwordHash,
-        $role,
-        $status
-    );
+    $lockName = 'mpmms_staff_id_generation';
+    $locked = false;
+    $httpStatus = 503;
+    $response = ['success' => false, 'message' => 'Registration is busy. Please try again.'];
 
     try {
+        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+        $lock = $conn->prepare("SELECT GET_LOCK(?, 10) AS lock_status");
+        $lock->bind_param('s', $lockName);
+        $lock->execute();
+        $result = $lock->get_result()->fetch_assoc();
+        $locked = (int)($result['lock_status'] ?? 0) === 1;
+        $lock->close();
 
-        if (!$stmt->execute()) {
-            throw new RuntimeException($stmt->error);
+        if ($locked) {
+            $row = $conn->query(
+                "SELECT MAX(CAST(SUBSTRING(staff_id, 4) AS UNSIGNED)) AS highest_id
+                 FROM staff WHERE staff_id REGEXP '^STF[0-9]+$'"
+            )->fetch_assoc();
+
+            $nextId = (int)($row['highest_id'] ?? 0) + 1;
+            $staffId = 'STF' . str_pad((string)$nextId, 3, '0', STR_PAD_LEFT);
+            $stmt = $conn->prepare(
+                "INSERT INTO staff (staff_id, full_name, username, password_hash, role, status)
+                 VALUES (?, ?, ?, ?, ?, ?)"
+            );
+            $stmt->bind_param("ssssss", $staffId, $fullName, $username, $passwordHash, $role, $status);
+            $stmt->execute();
+            $stmt->close();
+
+            $httpStatus = 201;
+            $response = [
+                'success' => true,
+                'message' => 'Staff account created successfully!',
+                'staff_id' => $staffId
+            ];
         }
-
-        http_response_code(201);
-
-        echo json_encode([
-            'success' => true,
-            'message' => 'Staff account created successfully!',
-            'staff_id' => $staffId
-        ]);
     } catch (Throwable $error) {
-
-        error_log($error->getMessage());
-
-        http_response_code(409);
-
-        echo json_encode([
+        error_log('Create staff: ' . $error->getMessage());
+        $duplicate = (int)$error->getCode() === 1062;
+        $httpStatus = $duplicate ? 409 : 500;
+        $response = [
             'success' => false,
-            'message' => 'Unable to create staff account. Please refresh and try again.'
-        ]);
+            'message' => $duplicate
+                ? 'This username or staff ID is already in use.'
+                : 'Unable to create the account. Please refresh and try again.'
+        ];
+    } finally {
+        if ($locked) {
+            try {
+                $release = $conn->prepare("SELECT RELEASE_LOCK(?)");
+                $release->bind_param('s', $lockName);
+                $release->execute();
+                $release->close();
+            } catch (Throwable $error) {
+                error_log('Release staff ID lock: ' . $error->getMessage());
+            }
+        }
+        $conn->close();
     }
 
-    $stmt->close();
-    $conn->close();
-
+    http_response_code($httpStatus);
+    echo json_encode($response);
     exit();
 }
 
