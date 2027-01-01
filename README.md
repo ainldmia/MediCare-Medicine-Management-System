@@ -1,8 +1,33 @@
-# MediCare Pharmacy Medicine Management System
+# MediCare Medicine Management System
 
-A web-based medicine management system developed
-for Sevens Care Pharmacy.
+## Project Description
+MediCare is a web-based medicine management system developed for Sevens Care Pharmacy to improve staff management, medicine inventory management, stock monitoring, and sales management.
 
-## Project Purpose
-The MediCare Pharmacy Medicine Management System is developed to simplify medicine inventory management and daily pharmacy operations at Sevens Care Pharmacy. 
-It helps staff manage medicine stock, track expiry dates, monitor sales, apply membership discounts, and generate receipts more efficiently.
+## Features
+- User Login and Logout
+- Staff Management
+- Stock Management
+- Medicine Inventory Management
+- Best-Selling Medicines
+- Sales & Transaction
+- Customer Membership
+- PDF Receipt Generation
+
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+- PHP
+- MySQL
+- XAMPP
+- Git and GitHub
+
+## Team Members
+Aliya Sufiyah - Project Manager 
+Ainul Damia - UI/UX Designer 
+Ernie Nadiah Natasha - System Analyst 
+Puteri Nurhusna Qistina - Full-Stack / Database Engineer 
+Aminatul Munirah - QA & DevOps Engineer 
+
+## Project Status
+Currently under development.
