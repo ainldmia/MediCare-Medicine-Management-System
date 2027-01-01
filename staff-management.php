@@ -1,7 +1,74 @@
+<?php
+session_start();
+
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/auth/session-check.php';
+
+// Validate current staff session
+if (!validateStaffSession($conn)) {
+
+    // Clear session variables
+    $_SESSION = [];
+
+    // Remove session cookie
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params["path"],
+            $params["domain"],
+            $params["secure"],
+            $params["httponly"]
+        );
+    }
+
+    // Destroy invalid session
+    session_destroy();
+
+    // Redirect to login page
+    header("Location: index.php");
+    exit();
+}
+
+// Restrict access to Pharmacy Admin
+if ($_SESSION['role'] !== 'Pharmacy Admin') {
+
+    header("Location: dashboard.php");
+    exit();
+}
+
+$staffName = $_SESSION['full_name'];
+$staffRole = $_SESSION['role'];
+
+// Generate CSRF token
+if (empty($_SESSION['csrf_token'])) {
+
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// Generate avatar initials
+$nameParts = preg_split('/\s+/', trim($staffName));
+$initials = '';
+
+foreach (array_slice($nameParts, 0, 2) as $part) {
+    $initials .= strtoupper(substr($part, 0, 1));
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta name="csrf-token"
+        content="<?php echo htmlspecialchars(
+                        $_SESSION['csrf_token'],
+                        ENT_QUOTES,
+                        'UTF-8'
+                    ); ?>">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -30,13 +97,19 @@
 
             <div class="user-profile">
                 <div class="user-info">
-                    <div class="user-name">Siti Aminah</div>
-                    <div class="user-role">Pharmacy Admin</div>
+                    <div class="user-name">
+                        <?php echo htmlspecialchars($staffName); ?>
+                    </div>
+
+                    <div class="user-role">
+                        <?php echo htmlspecialchars($staffRole); ?>
+                    </div>
                 </div>
+
                 <div class="avatar avatar-initials"
                     role="img"
-                    aria-label="Siti Aminah">
-                    SA
+                    aria-label="<?php echo htmlspecialchars($staffName); ?>">
+                    <?php echo htmlspecialchars($initials); ?>
                 </div>
             </div>
         </header>
@@ -208,7 +281,7 @@
                                 <input type="text"
                                     id="newStaffId"
                                     name="staff_id"
-                                    placeholder="STF-005"
+                                    placeholder="Assigned on save"
                                     readonly>
                             </div>
                         </div>
@@ -293,7 +366,7 @@
                             </label>
 
                             <div class="modal-input-group">
-                                <span class="input-icon">♙</span>
+                                <i data-lucide="lock-keyhole"></i>
 
                                 <input type="password"
                                     id="newStaffPassword"
@@ -319,7 +392,21 @@
                             </label>
 
                             <div class="modal-input-group">
-                                <span class="input-icon">♙</span>
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    width="20" height="20"
+                                    viewBox="2 1 21 21"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round">
+
+                                    <rect x="3" y="10" width="13" height="11" rx="2" />
+                                    <path d="M6 10V6a4 4 0 0 1 8 0v4" />
+                                    <path d="M9 14v3" />
+                                    <circle cx="18" cy="17" r="4" fill="#edf2fc" />
+                                    <path d="M18 15v2l1.5 1" />
+                                </svg>
 
                                 <input type="password"
                                     id="confirmStaffPassword"
@@ -365,9 +452,16 @@
                         Cancel
                     </button>
 
-                    <button type="submit"
-                        class="create-staff-btn">
-                        + Create Account
+                    <button type="submit" class="create-staff-btn">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M2 21v-2a7 7 0 0 1 14 0v2H2z" />
+                            <path d="M19 8v6M16 11h6" />
+                        </svg>
+                        <span>Create Account</span>
                     </button>
                 </div>
             </form>
@@ -819,7 +913,7 @@
     </div>
 
     <script src="js/sidebar.js"></script>
-    <script src="js/staff-management.js"></script>
+    <script src="js/staff-management.js?v=7"></script>
 
 </body>
 
