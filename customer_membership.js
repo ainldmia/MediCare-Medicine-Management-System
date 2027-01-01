@@ -1,42 +1,21 @@
+// CUSTOMER MEMBERSHIP
 
-/* =========================================
-   MEDICARE CUSTOMER MEMBERSHIP
-   JAVASCRIPT
-========================================= */
+const API_URL = "api/customer-api.php";
 
-
-/* =========================================
-   1. CUSTOMER DATA
-========================================= */
-
-const defaultMembers = [
-    {
-        id: "MEM001",
-        name: "Tan Mei Ling",
-        phone: "012-8839210",
-        status: "Active Member"
-    }
-];
-
-let members = JSON.parse(
-    localStorage.getItem("medicareMembers")
-) || defaultMembers;
-
-let selectedMemberId = "MEM001";
-
-
-/* =========================================
-   2. GET HTML ELEMENTS
-========================================= */
+let currentCustomer = null;
+let isSubmitting = false;
+let searchVersion = 0;
+// DOM ELEMENTS
 
 const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
 
+const memberProfileCard = document.getElementById("memberProfileCard");
 const customerName = document.getElementById("customerName");
 const customerPhone = document.getElementById("customerPhone");
 
-const fullName = document.getElementById("fullName");
-const phoneNumber = document.getElementById("phoneNumber");
+const fullNameInput = document.getElementById("fullName");
+const phoneNumberInput = document.getElementById("phoneNumber");
 
 const membershipForm = document.getElementById("membershipForm");
 const membershipFormSection = document.getElementById("membershipFormSection");
@@ -44,101 +23,416 @@ const membershipFormSection = document.getElementById("membershipFormSection");
 const registerButton = document.getElementById("registerButton");
 const editButton = document.getElementById("editButton");
 
-const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
+const registrationModal = document.getElementById("registrationModal");
+const registrationForm = document.getElementById("registrationForm");
+
+const registerFullName = document.getElementById("registerFullName");
+const registerPhoneNumber = document.getElementById("registerPhoneNumber");
+
+const closeRegistrationModal =
+    document.getElementById("closeRegistrationModal");
+
+const cancelRegistration =
+    document.getElementById("cancelRegistration");
+
+const submitRegistration =
+    document.getElementById("submitRegistration");
+
+const dateTime = document.getElementById("dateTime");
 
 
-/* =========================================
-   3. SAVE CUSTOMER DATA
-========================================= */
+// Keep the same local format for registration, edits, membership checks and checkout.
+function cleanPhone(phone) {
+    const local = String(phone ?? "").trim().replace(/[ ()-]/g, "").replace(/^\+?60(?=1)/, "0");
+    return /^01[0-9]{8,9}$/.test(local) ? local : "";
+}
 
-function saveMembers() {
+function isValidPhone(phone) {
+    return cleanPhone(phone) !== "";
+}
 
-    localStorage.setItem(
-        "medicareMembers",
-        JSON.stringify(members)
-    );
+// Match the stable Member ID before the separator, even if the phone changes.
+function updateRecentMember(customer) {
+    const expected = String(customer.member_id);
+    for (const info of document.querySelectorAll(".recent-member-info")) {
+        const details = info.querySelector("p");
+        const separator = details?.querySelector(".recent-member-separator");
+        if (!separator) continue;
+        const label = details.firstChild?.textContent || "";
+        const memberId = label.replace(/^\s*Member ID:\s*/i, "").trim();
+        if (memberId !== expected) continue;
+        info.querySelector("h3").textContent = customer.full_name;
+        details.replaceChildren("Member ID: " + expected + " ", separator, " " + customer.phone_number);
+        break;
+    }
+}
 
+// Native Reset Form restores defaultValue, so keep the last saved values there.
+function fillEditForm(customer) {
+    fullNameInput.defaultValue = customer.full_name || "";
+    phoneNumberInput.defaultValue = customer.phone_number || "";
+    membershipForm.reset();
 }
 
 
-/* =========================================
-   4. DISPLAY CUSTOMER
-========================================= */
+// API REQUEST
 
-function displayCustomer(member) {
+async function apiRequest(url, method = "GET", body = null) {
+
+    const headers = {
+        "Accept": "application/json"
+    };
+
+    const options = {
+        method,
+        headers,
+        credentials: "same-origin"
+    };
+
+    if (method !== "GET") {
+
+        headers["Content-Type"] = "application/json";
+
+        headers["X-CSRF-Token"] =
+            window.CUSTOMER_CSRF_TOKEN || "";
+
+        options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(url, options);
+
+    let result;
+
+    try {
+
+        result = await response.json();
+
+    } catch (error) {
+
+        throw new Error(
+            "Invalid server response. Please check customer-api.php."
+        );
+
+    }
+
+    if (response.status === 401) {
+
+        alert("Your session has expired. Please login again.");
+
+        window.location.href = "index.php";
+
+        throw new Error("Session expired.");
+
+    }
+
+    if (!response.ok || !result.success) {
+
+        throw new Error(
+            result.message || "Request failed."
+        );
+
+    }
+
+    return result;
+}
+
+
+// HIDE CUSTOMER
+
+function hideCustomer() {
+
+    memberProfileCard.hidden = true;
+
+    membershipFormSection.hidden = true;
+
+    currentCustomer = null;
+}
+
+
+// DISPLAY CUSTOMER
+
+function displayCustomer(customer) {
+
+    if (!customer) {
+
+        hideCustomer();
+
+        return;
+    }
+
+    currentCustomer = customer;
 
     customerName.replaceChildren();
 
     customerName.appendChild(
-        document.createTextNode(member.name + " ")
+        document.createTextNode(customer.full_name || "")
     );
 
-    const idBadge = document.createElement("span");
+    const memberId = document.createElement("span");
 
-    idBadge.className = "member-id";
+    memberId.className = "member-id";
 
-    idBadge.textContent = "ID: " + member.id;
+    memberId.textContent =
+        "ID: " + (customer.member_id || "-");
 
-    customerName.appendChild(idBadge);
+    customerName.appendChild(memberId);
 
-    customerPhone.textContent = member.phone;
+    customerPhone.textContent =
+        customer.phone_number || "-";
 
-    selectedMemberId = member.id;
-
+    memberProfileCard.hidden = false;
+    fillEditForm(customer);
+    membershipFormSection.hidden = true;
 }
 
 
-/* =========================================
-   5. SEARCH CUSTOMER
-========================================= */
+// SEARCH CUSTOMER
 
-function searchCustomer() {
+async function searchCustomer() {
+    if (isSubmitting) return;
+    const version = ++searchVersion;
+    hideCustomer();
+    const keyword = searchInput.value.trim();
 
-    const searchValue = searchInput.value.trim().toLowerCase();
+    if (!keyword) {
 
-    if (searchValue === "") {
+        hideCustomer();
 
-        alert("Please enter customer phone number or name.");
+        alert(
+            "Please enter customer name, phone number or Member ID."
+        );
 
         searchInput.focus();
 
         return;
-
     }
 
-    const foundMember = members.find(function(member) {
+    try {
 
-        return (
-            member.phone.toLowerCase() === searchValue ||
-            member.name.toLowerCase() === searchValue
+        searchButton.disabled = true;
+
+        const result = await apiRequest(
+            API_URL + "?search=" + encodeURIComponent(keyword)
         );
 
-    });
+        if (version === searchVersion) displayCustomer(result.data);
 
+    } catch (error) {
 
-    if (foundMember) {
+        if (version !== searchVersion) return;
+        hideCustomer();
 
-        displayCustomer(foundMember);
+        if (error.message !== "Session expired.") {
+            alert(error.message);
+        }
 
-        alert("Customer found successfully!");
+    } finally {
 
-    } else {
-
-        alert("Customer not found. Please check the details.");
+        if (version === searchVersion) searchButton.disabled = false;
 
     }
+}
+
+
+// OPEN REGISTRATION MODAL
+
+function openRegistrationModal() {
+
+    registrationForm.reset();
+
+    registrationModal.hidden = false;
+
+    registerFullName.focus();
 
 }
 
 
-/* SEARCH BUTTON */
+// CLOSE REGISTRATION MODAL
+
+function closeModal() {
+
+    registrationModal.hidden = true;
+
+    registrationForm.reset();
+
+}
+
+
+// REGISTER CUSTOMER
+
+async function registerCustomer() {
+
+    if (isSubmitting) return;
+
+    const name = registerFullName.value.trim();
+
+    const phone = registerPhoneNumber.value.trim();
+
+    if (!name || !phone) {
+
+        alert("Please complete all required fields.");
+
+        return;
+    }
+
+    if (!isValidPhone(phone)) {
+
+        alert("Please enter a valid Malaysian phone number.");
+
+        return;
+    }
+
+    try {
+
+        isSubmitting = true;
+
+        submitRegistration.disabled = true;
+
+        const result = await apiRequest(
+            API_URL,
+            "POST",
+            {
+                full_name: name,
+                phone_number: cleanPhone(phone)
+            }
+        );
+
+        alert(
+            result.message || "Customer registered successfully."
+        );
+
+        closeModal();
+
+        // Refresh Recent Members
+        window.location.reload();
+
+    } catch (error) {
+
+        if (error.message !== "Session expired.") {
+            alert(error.message);
+        }
+
+    } finally {
+
+        isSubmitting = false;
+
+        submitRegistration.disabled = false;
+
+    }
+}
+
+// UPDATE CUSTOMER
+
+async function updateCustomer() {
+
+    if (isSubmitting) return;
+
+    if (!currentCustomer) {
+
+        alert("Please search for a customer before updating.");
+
+        return;
+    }
+
+    const editing = currentCustomer;
+    const name = fullNameInput.value.trim();
+
+    const phone = phoneNumberInput.value.trim();
+
+    if (!name || !phone) {
+
+        alert("Please complete all required fields.");
+
+        return;
+    }
+
+    if (!isValidPhone(phone)) {
+
+        alert("Please enter a valid Malaysian phone number.");
+
+        return;
+    }
+
+    const saveButton = membershipForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    try {
+
+        isSubmitting = true;
+        searchButton.disabled = true;
+        searchInput.readOnly = true;
+        registerButton.disabled = true;
+        editButton.disabled = true;
+        if (saveButton) {
+            saveButton.disabled = true;
+        }
+
+        const result = await apiRequest(
+            API_URL,
+            "PUT",
+            {
+                customer_id: editing.customer_id,
+                full_name: name,
+                phone_number: cleanPhone(phone)
+            }
+        );
+
+        const saved = { ...editing, ...result.data };
+        searchInput.value = saved.phone_number;
+        displayCustomer(saved);
+        updateRecentMember(saved);
+        alert(result.message || "Customer updated successfully.");
+
+    } catch (error) {
+
+        if (error.message !== "Session expired.") {
+            alert(error.message);
+        }
+
+    } finally {
+
+        isSubmitting = false;
+        searchButton.disabled = false;
+        searchInput.readOnly = false;
+        registerButton.disabled = false;
+        editButton.disabled = false;
+        if (saveButton) {
+            saveButton.disabled = false;
+        }
+
+    }
+}
+
+// FORM SUBMISSION
+
+membershipForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    updateCustomer();
+
+});
+
+registrationForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    registerCustomer();
+
+});
+
+
+// SEARCH EVENTS
 
 searchButton.addEventListener("click", searchCustomer);
 
-
-/* SEARCH USING ENTER */
-
+searchInput.addEventListener("input", () => {
+    // A slow response for an old search must not replace the current profile.
+    searchVersion++;
+    searchButton.disabled = false;
+    hideCustomer();
+});
 searchInput.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
@@ -152,382 +446,111 @@ searchInput.addEventListener("keydown", function(event) {
 });
 
 
-/* =========================================
-   6. REGISTER NEW MEMBER
-========================================= */
+// REGISTER BUTTON
 
-registerButton.addEventListener("click", function() {
+registerButton.addEventListener("click", openRegistrationModal);
 
-    membershipForm.reset();
 
-    selectedMemberId = null;
+// CLOSE MODAL
 
-    fullName.focus();
+closeRegistrationModal.addEventListener("click", closeModal);
 
-    membershipFormSection.scrollIntoView({
+cancelRegistration.addEventListener("click", closeModal);
 
-        behavior: "smooth",
-        block: "center"
+registrationModal.addEventListener("click", function(event) {
 
-    });
+    if (event.target === registrationModal) {
+
+        closeModal();
+
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        event.key === "Escape" &&
+        !registrationModal.hidden
+    ) {
+
+        closeModal();
+
+    }
 
 });
 
 
-/* =========================================
-   7. EDIT CUSTOMER PROFILE
-========================================= */
+// EDIT PROFILE
 
 editButton.addEventListener("click", function() {
 
-    if (!selectedMemberId) {
+    if (!currentCustomer) {
 
         alert("Please search for a customer first.");
 
         return;
-
     }
 
-    const member = members.find(function(item) {
+    fillEditForm(currentCustomer);
 
-        return item.id === selectedMemberId;
-
-    });
-
-    if (!member) {
-
-        alert("Customer record not found.");
-
-        return;
-
-    }
-
-    fullName.value = member.name;
-
-    phoneNumber.value = member.phone;
+    membershipFormSection.hidden = false;
 
     membershipFormSection.scrollIntoView({
-
         behavior: "smooth",
         block: "center"
-
     });
 
-    fullName.focus();
-
 });
 
 
-/* =========================================
-   8. VALIDATE PHONE NUMBER
-========================================= */
-
-function isValidPhone(phone) {
-
-    const phonePattern = /^01[0-9]-?\d{7,8}$/;
-
-    return phonePattern.test(phone);
-
-}
-
-
-/* =========================================
-   9. GENERATE MEMBER ID
-========================================= */
-
-function generateMemberId() {
-
-    const highestNumber = members.reduce(
-        function(max, member) {
-
-            const number = parseInt(
-                member.id.replace("MEM", "")
-            ) || 0;
-
-            return Math.max(max, number);
-
-        },
-        0
-    );
-
-    return "MEM" + String(highestNumber + 1).padStart(3, "0");
-
-}
-
-
-/* =========================================
-   10. SAVE / UPDATE MEMBER
-========================================= */
-
-membershipForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name = fullName.value.trim();
-
-    const phone = phoneNumber.value.trim();
-
-
-    /* CHECK EMPTY INPUT */
-
-    if (name === "" || phone === "") {
-
-        alert("Please fill in all required fields.");
-
-        return;
-
-    }
-
-
-    /* CHECK PHONE FORMAT */
-
-    if (!isValidPhone(phone)) {
-
-        alert("Please enter a valid Malaysian phone number.\nExample: 012-8839210");
-
-        phoneNumber.focus();
-
-        return;
-
-    }
-
-
-    /* CHECK DUPLICATE PHONE NUMBER */
-
-    const duplicate = members.find(function(member) {
-
-        return (
-            member.phone === phone &&
-            member.id !== selectedMemberId
-        );
-
-    });
-
-    if (duplicate) {
-
-        alert("This phone number is already registered.");
-
-        phoneNumber.focus();
-
-        return;
-
-    }
-
-
-    /* UPDATE EXISTING CUSTOMER */
-
-    if (selectedMemberId) {
-
-        const member = members.find(function(item) {
-
-            return item.id === selectedMemberId;
-
-        });
-
-        if (!member) {
-
-            alert("Customer record not found.");
-
-            return;
-
-        }
-
-        member.name = name;
-
-        member.phone = phone;
-
-        displayCustomer(member);
-
-        alert("Member details updated successfully!");
-
-    }
-
-
-    /* REGISTER NEW CUSTOMER */
-
-    else {
-
-        const newMember = {
-
-            id: generateMemberId(),
-
-            name: name,
-
-            phone: phone,
-
-            status: "Active Member"
-
-        };
-
-        members.push(newMember);
-
-        displayCustomer(newMember);
-
-        alert("New member registered successfully!");
-
-    }
-
-
-    /* SAVE TO LOCAL STORAGE */
-
-    saveMembers();
-
-    /* UPDATE SEARCH INPUT */
-
-    searchInput.value = customerPhone.textContent;
-
-    /* RESET FORM */
-
-    membershipForm.reset();
-
-});
-
-
-/* =========================================
-   11. RESET FORM
-========================================= */
-
-membershipForm.addEventListener("reset", function() {
-
-    selectedMemberId = null;
-
-});
-
-
-/* =========================================
-   12. LIGHT / DARK MODE
-========================================= */
-
-function updateThemeIcon() {
-
-    const isDark = document.body.classList.contains("dark-mode");
-
-    themeIcon.setAttribute(
-        "data-lucide",
-        isDark ? "sun" : "moon"
-    );
-
-    lucide.createIcons();
-
-}
-
-
-themeToggle.addEventListener("click", function() {
-
-    document.body.classList.toggle("dark-mode");
-
-    const isDark = document.body.classList.contains("dark-mode");
-
-    localStorage.setItem(
-        "medicareTheme",
-        isDark ? "dark" : "light"
-    );
-
-    updateThemeIcon();
-
-});
-
-
-/* RESTORE THEME */
-
-const savedTheme = localStorage.getItem("medicareTheme");
-
-if (savedTheme === "dark") {
-
-    document.body.classList.add("dark-mode");
-
-}
-
-updateThemeIcon();
-
-
-/* =========================================
-   13. CURRENT DATE AND TIME
-========================================= */
+// DATE AND TIME
 
 function updateDateTime() {
 
+    if (!dateTime) return;
+
     const now = new Date();
 
-    const date = now.toLocaleDateString("en-GB", {
-
-        weekday: "short",
+    const options = {
         day: "2-digit",
         month: "2-digit",
-        year: "numeric"
-
-    });
-
-    const time = now.toLocaleTimeString("en-US", {
-
+        year: "numeric",
         hour: "2-digit",
         minute: "2-digit",
         hour12: true
+    };
 
-    });
-
-    document.getElementById("currentDate").textContent =
-        date + " • " + time;
+    dateTime.textContent =
+        now.toLocaleString("en-GB", options);
 
 }
 
-updateDateTime();
-
-setInterval(updateDateTime, 60000);
-
-
-/* =========================================
-   14. SIGN OUT
-========================================= */
-
-document.getElementById("signOutButton")
-    .addEventListener("click", function() {
-
-        const confirmSignOut = confirm(
-            "Are you sure you want to sign out?"
-        );
-
-        if (confirmSignOut) {
-
-            alert("Sign out function will be connected to the login system.");
-
-        }
-
-    });
-
-
-/* =========================================
-   15. INITIALIZE PAGE
-========================================= */
+// INITIALIZE PAGE
 
 function initializePage() {
 
-    /* SAVE DEFAULT DATA IF FIRST VISIT */
+    hideCustomer();
 
-    if (!localStorage.getItem("medicareMembers")) {
+    searchInput.value = "";
 
-        saveMembers();
+    membershipForm.reset();
 
+    membershipFormSection.hidden = true;
+
+    registrationModal.hidden = true;
+
+    updateDateTime();
+
+    setInterval(updateDateTime, 60000);
+
+    if (window.lucide) {
+        lucide.createIcons();
     }
-
-    /* DISPLAY DEFAULT CUSTOMER */
-
-    const initialMember = members.find(function(member) {
-
-        return member.id === "MEM001";
-
-    });
-
-    if (initialMember) {
-
-        displayCustomer(initialMember);
-
-    }
-
-    /* INITIALIZE LUCIDE ICONS */
-
-    lucide.createIcons();
 
 }
 
-initializePage();
+document.addEventListener(
+    "DOMContentLoaded",
+    initializePage
+);
