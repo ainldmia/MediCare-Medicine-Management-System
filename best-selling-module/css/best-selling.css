@@ -1,0 +1,282 @@
+
+.best-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.best-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.best-heading h2 {
+    color: #102033;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.period-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+}
+
+.period-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    background: #f0f5ff;
+    border-radius: 8px;
+    color: #0f766e;
+}
+
+.period-select svg {
+    width: 15px;
+    height: 15px;
+}
+
+.period-select select {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #26364a;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ranking-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15,23,42,.035);
+}
+
+.ranking-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 19px 14px;
+}
+
+.ranking-card-header h3 {
+    font-size: 15px;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.items-count {
+    color: #64748b;
+    background: #f1f5f9;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.ranking-table thead {
+    background: #edf2fc;
+}
+
+.ranking-table th {
+    padding: 12px 13px;
+    color: #64748b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ranking-table td {
+    padding: 12px 13px;
+    border-bottom: 1px solid #edf1f5;
+    color: #243246;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.ranking-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ranking-table tbody tr:hover {
+    background: #fbfdff;
+}
+
+.rank-col {
+    width: 54px;
+    text-align: center;
+}
+
+.rank-number {
+    width: 23px;
+    height: 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e9eef5;
+    color: #334155;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.rank-number.rank-1 {
+    background: #fff1bd;
+    color: #9a6700;
+}
+
+.rank-number.rank-2 {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.rank-number.rank-3 {
+    background: #fed7aa;
+    color: #9a3412;
+}
+
+.medicine-name {
+    display: block;
+    font-size: 11.5px;
+    color: #172638;
+    font-weight: 800;
+}
+
+.medicine-sub {
+    display: block;
+    margin-top: 2px;
+    color: #64748b;
+    font-size: 9px;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #edf3fc;
+    color: #475569;
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.numeric {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.quantity-value {
+    color: #047857;
+    font-weight: 800;
+}
+
+.quantity-unit {
+    color: #94a3b8;
+    margin-left: 3px;
+}
+
+.revenue-value {
+    color: #172638;
+    font-weight: 800;
+}
+
+.empty-state {
+    padding: 35px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+body.dark-mode .main-content {
+    background: #0f172a;
+}
+
+body.dark-mode .workspace-panel {
+    background: #0f172a;
+}
+
+body.dark-mode .best-heading h2 {
+    color: #f8fafc;
+}
+
+body.dark-mode .ranking-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .ranking-card-header h3,
+body.dark-mode .medicine-name,
+body.dark-mode .revenue-value {
+    color: #f8fafc;
+}
+
+body.dark-mode .ranking-table td {
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+body.dark-mode .ranking-table thead {
+    background: #334155;
+}
+
+body.dark-mode .ranking-table th {
+    color: #cbd5e1;
+}
+
+body.dark-mode .ranking-table tbody tr:hover {
+    background: #273549;
+}
+
+@media(max-width: 900px) {
+    .best-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ranking-table {
+        min-width: 760px;
+    }
+}
+
+@media(max-width: 600px) {
+    .best-heading h2 {
+        font-size: 20px;
+    }
+
+    .period-filters {
+        width: 100%;
+    }
+
+    .period-select {
+        flex: 1;
+    }
+
+    .period-select select {
+        width: 100%;
+    }
+}
