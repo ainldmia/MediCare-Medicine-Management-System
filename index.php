@@ -144,7 +144,7 @@ unset($_SESSION['login_error']);
     <script src="js/login.js"></script>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) window.lucide.createIcons();
     </script>
 
 </body>
