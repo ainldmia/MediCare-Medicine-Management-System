@@ -1,0 +1,1302 @@
+/* ==========================================
+   MEDICARE CUSTOMER MEMBERSHIP
+   Design based on Medicine Inventory
+========================================== */
+
+
+/* 1. ROOT VARIABLES*/
+
+:root {
+    --bg-main: #f4f7fa;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --bg-input: #eef2f6;
+
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    --border-color: #e2e8f0;
+
+    --primary-green: #006B50;
+    --primary-green-hover: #005640;
+
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+
+/* 2. DARK MODE VARIABLES */
+
+body.dark-mode {
+    --bg-main: #0f172a;
+    --bg-surface: #1e293b;
+    --bg-subtle: #334155;
+    --bg-input: #273549;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --border-color: #334155;
+}
+
+
+/* 3. GENERAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans',
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.45;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* 4. APP LAYOUT */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-x: hidden;
+}
+
+.workspace-panel {
+    margin: 0 24px;
+    padding: 12px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
+/* 5. BUTTONS*/
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 9px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn i,
+.btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    color: #ffffff;
+    border: 1px solid var(--primary-green);
+    box-shadow: 0 2px 6px rgba(0, 107, 80, 0.20);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-green-hover);
+}
+
+.btn-reset {
+    padding: 9px 16px;
+    background-color: #eef4fc;
+    color: #64748b;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-reset:hover {
+    background-color: #e0ecfa;
+}
+
+
+/* 6. MEMBERSHIP PAGE HEADING */
+
+.membership-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 4px;
+}
+
+.membership-heading h1 {
+    color: var(--text-primary);
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.register-btn {
+    min-width: 180px;
+    min-height: 48px;
+    padding: 12px 20px;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.register-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* 7. CUSTOMER SEARCH */
+
+.membership-search-row {
+    width: 100%;
+    max-width: 1100px;
+    padding: 16px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 46px;
+    padding: 0 4px 0 14px;
+    background-color: var(--bg-input);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: all 0.2s;
+}
+
+.search-container>i,
+.search-container>svg {
+    width: 17px;
+    height: 17px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.search-container:focus-within {
+    background-color: var(--bg-surface);
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.search-container input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-container button {
+    height: 40px;
+    padding: 0 15px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+
+/* 8. CUSTOMER PROFILE CARD */
+
+.member-profile-card {
+    width: 100%;
+    max-width: 1100px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+
+/* Customer Header */
+
+.member-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    min-height: 60px;
+    padding: 12px 24px;
+    background-color: #eef4fc;
+}
+
+.member-name-area h2 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #1e293b;
+    font-size: 1.3125rem;
+    font-weight: 700;
+}
+
+.member-id {
+    display: inline-block;
+    padding: 3px 7px;
+    background-color: #d4e3fa;
+    color: #475569;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+
+/* Member Status */
+
+.member-status {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 3px;
+    padding: 3px 9px;
+    background-color: #bce8e2;
+    color: #047857;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+
+/* Edit Button */
+
+.edit-btn {
+    min-height: 38px;
+    padding: 8px 15px;
+}
+
+
+/* 9. CUSTOMER DETAILS */
+
+.membership-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+    min-height: 115px;
+    padding: 24px;
+}
+
+.phone-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 290px;
+    min-height: 38px;
+    padding: 8px 10px;
+    background-color: var(--bg-input);
+    border-radius: 8px;
+    font-size: 0.875rem;
+}
+
+.phone-info span {
+    color: var(--text-secondary);
+}
+
+.phone-info strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+
+/* Discount Card */
+
+.discount-box {
+    width: 215px;
+    min-height: 95px;
+    padding: 13px 15px;
+    background-color: #d1fae5;
+    color: #065f46;
+    border-radius: 11px;
+}
+
+.discount-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.875rem;
+}
+
+.discount-title i,
+.discount-title svg {
+    width: 14px;
+    height: 14px;
+}
+
+.discount-box h4 {
+    margin: 4px 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.discount-box p {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+
+/* 10. MEMBERSHIP UPDATE FORM */
+
+.membership-form-card {
+    width: 720px;
+    max-width: 100%;
+    margin-top: 16px;
+    padding: 26px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+
+/* Form Heading */
+
+.form-heading {
+    margin-bottom: 32px;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    color: #059669;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.form-label i,
+.form-label svg {
+    width: 14px;
+    height: 14px;
+}
+
+.form-heading h2 {
+    color: var(--text-primary);
+    font-size: 1.1875rem;
+    font-weight: 700;
+}
+
+
+/* Form Groups */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    max-width: 100%;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.form-group label span {
+    color: #ef4444;
+}
+
+
+/* Form Inputs */
+
+.form-group input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    background-color: var(--bg-input);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus {
+    background-color: var(--bg-surface);
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+
+/* Form Actions */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.save-btn {
+    min-height: 40px;
+}
+
+
+/* 11. REGISTER MEMBER MODAL */
+
+/* Modal Overlay */
+
+.registration-modal[hidden] {
+    display: none;
+}
+
+.registration-modal:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 24px;
+    background: rgba(30, 41, 59, 0.42);
+    backdrop-filter: blur(3px);
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+
+/* Modal Content */
+
+.registration-modal-content {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    min-width: 0;
+    height: auto;
+    max-height: calc(100vh - 48px);
+    margin: auto;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 22px;
+    box-shadow: 0 24px 65px rgba(15, 23, 42, 0.20);
+    overflow-y: auto;
+    box-sizing: border-box;
+    animation: memberModalOpen 0.22s ease-out;
+}
+
+
+/* Modal Header */
+
+.registration-modal-content .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 22px 30px;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.registration-modal-content .modal-title-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.registration-modal-content .modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background: #e5f7ef;
+    color: #009b6b;
+    border-radius: 15px;
+}
+
+.registration-modal-content .modal-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.registration-modal-content .modal-heading-text h2 {
+    margin: 0 0 5px;
+    color: #17243b;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.registration-modal-content .modal-heading-text p {
+    margin: 0;
+    color: #718096;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+
+/* Modal Close Button */
+
+.registration-modal-content .modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: transparent;
+    color: #64748b;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.registration-modal-content .modal-close:hover {
+    background: #f1f5f9;
+    color: #17243b;
+}
+
+.registration-modal-content .modal-close svg {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* Modal Form */
+
+.registration-modal-content #registrationForm {
+    display: block;
+    padding: 0;
+}
+
+.registration-modal-content .modal-form-body {
+    padding: 25px 30px 28px;
+}
+
+.registration-modal-content .modal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.registration-modal-content .form-group {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.registration-modal-content .form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #263449;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.registration-modal-content .form-group label span {
+    color: #ef4444;
+}
+
+.registration-modal-content .form-group input {
+    display: block;
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    color: #17243b;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.registration-modal-content .form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.registration-modal-content .form-group input:focus {
+    border-color: #009b70;
+    box-shadow: 0 0 0 3px rgba(0, 155, 112, 0.09);
+}
+
+
+/* Modal Footer */
+
+.registration-modal-content .modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 0;
+    padding: 20px 30px;
+    border-top: 1px solid #e5eaf1;
+}
+
+.registration-modal-content .modal-actions button {
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* Modal Cancel Button */
+
+.registration-modal-content .modal-actions .btn-reset {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #17243b;
+}
+
+.registration-modal-content .modal-actions .btn-reset:hover {
+    background: #f8fafc;
+}
+
+
+/* Modal Register Button */
+
+.registration-modal-content .modal-actions .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #009b70;
+    border: 1px solid #009b70;
+    color: #ffffff;
+}
+
+.registration-modal-content .modal-actions .btn-primary:hover {
+    background: #00845f;
+}
+
+.registration-modal-content .modal-actions .btn-primary svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* Modal Animation */
+
+@keyframes memberModalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* 12. RECENT MEMBERS */
+
+.recent-members-section {
+    margin-top: 25px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 16px;
+}
+
+.recent-members-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.recent-members-heading h2 {
+    margin: 0 0 6px;
+    color: #17243b;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.recent-members-heading p {
+    margin: 0;
+    color: #8290a4;
+    font-size: 0.9375rem;
+}
+
+.recent-members-count {
+    padding: 7px 12px;
+    background: #e8f5f0;
+    color: #00845f;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.recent-member-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.recent-member-item:last-child {
+    border-bottom: none;
+}
+
+.recent-member-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    background: #e8f5f0;
+    color: #00845f;
+    border-radius: 12px;
+}
+
+.recent-member-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.recent-member-info h3 {
+    margin: 0 0 5px;
+    color: #263449;
+    font-size: 1rem;
+}
+
+.recent-member-info p {
+    margin: 0;
+    color: #8290a4;
+    font-size: 0.875rem;
+}
+
+.recent-member-separator {
+    margin: 0 5px;
+}
+
+.recent-member-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    text-align: right;
+}
+
+.recent-member-status {
+    padding: 5px 10px;
+    background: #e0f5eb;
+    color: #07845c;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.recent-member-meta small {
+    color: #8290a4;
+    font-size: 0.875rem;
+}
+
+.recent-members-empty {
+    padding: 25px;
+    color: #8290a4;
+    text-align: center;
+}
+
+.recent-members-empty i {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 8px;
+}
+
+.recent-members-empty p {
+    margin: 0;
+    font-size: 0.9375rem;
+}
+
+
+/* 13. DARK MODE COMPONENT STYLES */
+
+body.dark-mode .member-card-header {
+    background-color: #273549;
+}
+
+body.dark-mode .member-name-area h2 {
+    color: var(--text-primary);
+}
+
+body.dark-mode .member-id {
+    background-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-mode .discount-box {
+    background-color: #064e3b;
+    color: #d1fae5;
+}
+
+body.dark-mode .member-status {
+    background-color: #14532d;
+    color: #bbf7d0;
+}
+
+/* Recent members and registration share the profile card palette. */
+body.dark-mode .recent-members-section,
+body.dark-mode .registration-modal-content {
+    background-color: var(--bg-surface);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark-mode .recent-member-item,
+body.dark-mode .registration-modal-content .modal-header,
+body.dark-mode .registration-modal-content .modal-actions {
+    border-color: var(--border-color);
+}
+
+body.dark-mode .recent-members-heading h2,
+body.dark-mode .recent-member-info h3,
+body.dark-mode .registration-modal-content .modal-heading-text h2,
+body.dark-mode .registration-modal-content .form-group label {
+    color: var(--text-primary);
+}
+
+body.dark-mode .recent-members-heading p,
+body.dark-mode .recent-member-info p,
+body.dark-mode .recent-member-meta small,
+body.dark-mode .recent-members-empty,
+body.dark-mode .registration-modal-content .modal-heading-text p,
+body.dark-mode .registration-modal-content .modal-close {
+    color: var(--text-secondary);
+}
+
+body.dark-mode .recent-members-count,
+body.dark-mode .recent-member-avatar,
+body.dark-mode .recent-member-status,
+body.dark-mode .registration-modal-content .modal-icon {
+    background-color: #064e3b;
+    color: #a7f3d0;
+}
+
+body.dark-mode .registration-modal:not([hidden]) {
+    background-color: rgba(2, 6, 23, 0.70);
+}
+
+/* Search, profile editing and registration */
+body.dark-mode .workspace-panel,
+body.dark-mode .registration-modal {
+    color-scheme: dark;
+}
+
+body.dark-mode .form-label {
+    color: #6ee7b7;
+}
+
+body.dark-mode .form-group label span {
+    color: #fca5a5;
+}
+
+body.dark-mode .registration-modal-content .form-group input {
+    background-color: var(--bg-input);
+    border-color: #64748b;
+    color: var(--text-primary);
+}
+
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .search-container input::placeholder {
+    color: #b0bfd1;
+    opacity: 1;
+}
+
+body.dark-mode .search-container:focus-within,
+body.dark-mode .form-group input:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+}
+
+body.dark-mode .btn-reset,
+body.dark-mode .registration-modal-content .modal-actions .btn-reset {
+    background-color: var(--bg-subtle);
+    color: #e2e8f0;
+    border-color: #64748b;
+}
+
+body.dark-mode .btn-reset:hover,
+body.dark-mode .registration-modal-content .modal-actions .btn-reset:hover,
+body.dark-mode .registration-modal-content .modal-close:hover {
+    background-color: #475569;
+    color: var(--text-primary);
+}
+
+body.dark-mode .registration-modal-content .modal-actions .btn-primary {
+    background-color: var(--primary-green);
+    border-color: #34d399;
+}
+
+body.dark-mode .registration-modal-content .modal-actions .btn-primary:hover {
+    background-color: var(--primary-green-hover);
+}
+
+
+/* 14. RESPONSIVE DESIGN */
+
+/* Laptop and Smaller Desktop */
+
+@media (max-width: 1100px) {
+    .membership-heading h1 {
+        font-size: 1.4375rem;
+    }
+
+    .membership-details {
+        gap: 25px;
+    }
+}
+
+
+/* Tablet Landscape */
+
+@media (max-width: 900px) {
+    .workspace-panel {
+        margin: 0 15px;
+        padding: 15px;
+    }
+
+    .membership-heading h1 {
+        font-size: 1.375rem;
+    }
+}
+
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    .workspace-panel {
+        margin: 0 12px;
+        padding: 12px;
+        gap: 18px;
+    }
+
+    .membership-heading h1 {
+        font-size: 1.625rem;
+    }
+
+    .membership-details {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .membership-form-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .main-content {
+        padding-bottom: 20px;
+    }
+
+    .workspace-panel {
+        margin: 0 10px;
+        padding: 12px;
+    }
+
+    .membership-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .membership-heading h1 {
+        font-size: 1.25rem;
+    }
+
+    .register-btn {
+        align-self: flex-end;
+    }
+
+    .search-container {
+        gap: 5px;
+        padding: 0 4px 0 7px;
+    }
+
+    .search-container input {
+        font-size: 1rem;
+    }
+
+    .search-container button {
+        padding: 0 7px;
+    }
+
+    .search-container button span {
+        font-size: 0.8125rem;
+    }
+
+    .member-card-header {
+        padding: 12px;
+    }
+
+    .member-name-area h2 {
+        font-size: 1.0625rem;
+    }
+
+    .edit-btn {
+        padding: 7px;
+    }
+
+    .edit-btn span {
+        display: none;
+    }
+
+    .membership-details {
+        flex-direction: column;
+        gap: 14px;
+        padding: 15px;
+    }
+
+    .phone-info {
+        width: 100%;
+    }
+
+    .membership-form-card {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Keep registration dates clear of member IDs on narrow screens. */
+@media (max-width: 600px) {
+    .recent-member-item {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .recent-member-info {
+        flex-basis: 125px;
+        overflow-wrap: anywhere;
+    }
+
+    .recent-member-meta {
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: space-between;
+        flex-grow: 1;
+        text-align: left;
+    }
+}
+
+
+/* Modal Tablet */
+
+@media (max-width: 700px) {
+    .registration-modal-content {
+        max-width: 550px;
+    }
+
+    .registration-modal-content .modal-form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+
+/* Modal Mobile */
+
+@media (max-width: 480px) {
+    .registration-modal:not([hidden]) {
+        padding: 14px;
+    }
+
+    .registration-modal-content {
+        border-radius: 16px;
+    }
+
+    .registration-modal-content .modal-header {
+        padding: 18px;
+    }
+
+    .registration-modal-content .modal-title-group {
+        gap: 11px;
+    }
+
+    .registration-modal-content .modal-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .registration-modal-content .modal-heading-text h2 {
+        font-size: 1.25rem;
+    }
+
+    .registration-modal-content .modal-heading-text p {
+        font-size: 0.875rem;
+    }
+
+    .registration-modal-content .modal-form-body {
+        padding: 20px;
+    }
+
+    .registration-modal-content .modal-actions {
+        padding: 16px 20px;
+        flex-direction: column-reverse;
+    }
+
+    .registration-modal-content .modal-actions button {
+        width: 100%;
+    }
+}
+
+.membership-heading,
+.recent-members-heading,
+.recent-member-info p,
+.member-name-area,
+.modal-title-group {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.recent-member-info,
+.member-name-area {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    .membership-heading h1 {
+        font-size: 1.5rem;
+    }
+
+    .register-btn {
+        white-space: normal;
+    }
+
+    .recent-member-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 650px) {
+    .membership-search-row {
+        padding: 12px;
+    }
+
+    .search-container {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        height: auto;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .search-container input {
+        width: 100%;
+        height: 38px;
+        text-overflow: ellipsis;
+    }
+
+    .search-container button {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .search-container button span {
+        font-size: 0.9375rem;
+    }
+
+    .recent-member-info {
+        flex: 1 1 9rem;
+    }
+
+    .recent-member-info p {
+        display: block;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .recent-member-separator {
+        display: block;
+        height: 0;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .recent-member-meta {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .recent-member-meta small {
+        overflow-wrap: anywhere;
+    }
+}
