@@ -1,5 +1,13 @@
 <?php
 $currentPage = basename($_SERVER['PHP_SELF']);
+
+// Check staff role
+$isAdmin = ($_SESSION['role'] ?? '') === 'Pharmacy Admin';
+
+// Generate CSRF token if not available
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 ?>
 
 <aside class="sidebar">
@@ -28,15 +36,19 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             <ul class="nav-list">
 
                 <!-- Staff Account Management -->
-                <li class="nav-item <?php echo $currentPage === 'staff-management.php' ? 'active' : ''; ?>">
-                    <a href="staff-management.php">
-                        <i data-lucide="users"></i>
-                        <span class="nav-text-wrap">
-                            Staff Account<br>Management
-                        </span>
-                        <span class="badge-admin">ADMIN</span>
-                    </a>
-                </li>
+                <?php if ($isAdmin): ?>
+
+                    <li class="nav-item <?php echo $currentPage === 'staff-management.php' ? 'active' : ''; ?>">
+                        <a href="staff-management.php">
+                            <i data-lucide="users"></i>
+                            <span class="nav-text-wrap">
+                                Staff Account<br>Management
+                            </span>
+                            <span class="badge-admin">ADMIN</span>
+                        </a>
+                    </li>
+
+                <?php endif; ?>
 
                 <!-- Stock Management -->
                 <li class="nav-item <?php echo $currentPage === 'dashboard.php' ? 'active' : ''; ?>">
@@ -102,10 +114,17 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         </button>
 
         <!-- Sign Out -->
-        <button class="footer-btn sign-out" type="button">
-            <i data-lucide="log-out"></i>
-            <span>Sign Out</span>
-        </button>
+        <form action="auth/logout.php" method="POST" class="logout-form">
+
+            <input type="hidden" name="csrf_token"
+                value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+
+            <button class="footer-btn sign-out" type="submit">
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </button>
+
+        </form>
 
     </div>
 
